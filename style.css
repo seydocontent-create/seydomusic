@@ -140,7 +140,9 @@ a { color: inherit; }
 
 /* Rollende Ziffern */
 .odo { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.odo .d, .odo .s { display: block; height: 1.1em; line-height: 1.1em; overflow: hidden; transition: max-width .5s, opacity .4s; max-width: .8em; }
+.odo .d, .odo .s { display: block; height: 1.1em; line-height: 1.1em; overflow: hidden; transition: max-width .5s, opacity .4s; max-width: .8em;
+  /* Luft fuer die Raender der Ziffern: die enge Laufweite macht das Fenster schmaler als die Ziffer */
+  padding: 0 .1em; margin: 0 -.1em; }
 .odo .d i { display: block; font-style: normal; transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .odo .d b { display: block; height: 1.1em; font-weight: inherit; }
 .odo .off { max-width: 0; opacity: 0; }
