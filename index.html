@@ -31,9 +31,13 @@
 
 <header class="top">
   <a class="mark" href="#start">seydo</a>
-  <p class="running" id="running" aria-hidden="true"><b id="runningTotal"></b> Streams gesamt</p>
+  <nav class="social" aria-label="Social Media">
+      <a href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6" target="_blank" rel="noopener me" aria-label="seydo auf Spotify" title="Spotify"><svg aria-hidden="true"><use href="#i-spotify"/></svg></a>
+      <a href="https://www.instagram.com/seydough/" target="_blank" rel="noopener me" aria-label="seydo auf Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      <a href="https://www.tiktok.com/@seydough" target="_blank" rel="noopener me" aria-label="seydo auf TikTok" title="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+      <a href="https://www.youtube.com/channel/UCvqYsHnIQPmvGNWMm6s5xmA" target="_blank" rel="noopener me" aria-label="seydo auf YouTube" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+  </nav>
   <nav class="links" aria-label="Menü">
-    <a class="jump" href="#songs">Alle Songs</a>
     <a href="mailto:seydomusic@gmail.com" data-contact>Kontakt</a>
   </nav>
 </header>
@@ -49,12 +53,6 @@
           <div>
             <p class="total"><span class="odo" id="total"></span><span class="total-label">Streams auf Spotify</span></p>
             <p class="goal" id="totalGoal"></p>
-            <nav class="social" aria-label="Social Media">
-              <a href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6" target="_blank" rel="noopener me" aria-label="seydo auf Spotify" title="Spotify"><svg aria-hidden="true"><use href="#i-spotify"/></svg></a>
-              <a href="https://www.instagram.com/seydough/" target="_blank" rel="noopener me" aria-label="seydo auf Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
-              <a href="https://www.tiktok.com/@seydough" target="_blank" rel="noopener me" aria-label="seydo auf TikTok" title="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-              <a href="https://www.youtube.com/channel/UCvqYsHnIQPmvGNWMm6s5xmA" target="_blank" rel="noopener me" aria-label="seydo auf YouTube" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
-            </nav>
           </div>
           <a class="latest" id="latest" target="_blank" rel="noopener" hidden>
             <img id="latestCover" alt="" width="96" height="96">
@@ -84,33 +82,14 @@
           <p class="goal" id="nowGoal"></p>
         </div>
       </div>
-
-      <nav class="years" id="years" aria-label="Jahre"></nav>
     </div>
   </section>
 
-  <section class="songs" id="songs">
-    <div class="songs-head">
-      <h2>Alle Songs</h2>
-      <div class="sort" role="group" aria-label="Sortierung">
-        <button type="button" data-sort="new" aria-pressed="true">Neueste</button>
-        <button type="button" data-sort="top" aria-pressed="false">Meiste Streams</button>
-        <button type="button" data-sort="fans" aria-pressed="false" hidden>Fan-Favoriten</button>
-      </div>
-    </div>
-    <ol id="list"></ol>
-  </section>
 </main>
 
 <footer>
   <div>
     <a class="follow" href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6" target="_blank" rel="noopener">seydo auf Spotify folgen</a>
-    <nav class="social" aria-label="Social Media">
-      <a href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6" target="_blank" rel="noopener me" aria-label="seydo auf Spotify" title="Spotify"><svg aria-hidden="true"><use href="#i-spotify"/></svg></a>
-      <a href="https://www.instagram.com/seydough/" target="_blank" rel="noopener me" aria-label="seydo auf Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
-      <a href="https://www.tiktok.com/@seydough" target="_blank" rel="noopener me" aria-label="seydo auf TikTok" title="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-      <a href="https://www.youtube.com/channel/UCvqYsHnIQPmvGNWMm6s5xmA" target="_blank" rel="noopener me" aria-label="seydo auf YouTube" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
-    </nav>
   </div>
   <div class="foot-side">
     <a href="mailto:seydomusic@gmail.com" data-contact>Kontakt und Anfragen</a>
@@ -121,19 +100,24 @@
 <dialog class="contact" id="contact" aria-labelledby="contactTitle">
   <button class="close" type="button" aria-label="Fenster schließen">Schließen</button>
   <h2 id="contactTitle">Schreib mir</h2>
-  <p class="direct"><a href="mailto:seydomusic@gmail.com">seydomusic@gmail.com</a> <button type="button" id="copyMail">Kopieren</button></p>
-  <!-- data-endpoint: Adresse eines Formular-Dienstes. Leer = Nachricht öffnet sich im Mailprogramm. -->
-  <form id="contactForm" data-endpoint="">
+  <p class="lead">Features, Bookings oder einfach Feedback: Deine Nachricht landet direkt bei mir auf dem Handy.</p>
+  <form id="contactForm">
     <div class="pair">
       <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
       <label>Deine E-Mail <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
     </div>
-    <label>Worum geht’s? <input name="subject" maxlength="150" required></label>
     <label>Nachricht <textarea name="message" rows="5" maxlength="3000" required></textarea></label>
     <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="send" type="submit">Nachricht senden</button>
     <p class="status" id="contactStatus" role="status"></p>
   </form>
+  <div class="direct">
+    <p>Oder schreib mir direkt</p>
+    <a href="https://ig.me/m/seydough" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram-DM</a>
+    <a href="mailto:seydomusic@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>E-Mail</a>
+    <button type="button" id="copyMail">Adresse kopieren</button>
+  </div>
+  <p class="fine">Name, E-Mail und Nachricht werden über Cloudflare an meinen Telegram-Chat geschickt.</p>
 </dialog>
 <noscript><p class="notice">Bitte JavaScript aktivieren oder <a href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6">seydo direkt auf Spotify hören</a>.</p></noscript>
 <script src="contact.js" defer></script>

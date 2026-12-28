@@ -9,7 +9,6 @@
   const fmt = new Intl.NumberFormat('de-DE');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const streams = (s) => (s.streams == null ? '< 1.000' : fmt.format(s.streams));
   const link = (s) => `https://open.spotify.com/track/${s.id}`;
   const day = (iso, opt) => new Date(iso).toLocaleDateString('de-DE', opt);
 
@@ -61,7 +60,6 @@
   const setNow = odometer($('nowStreams'), Math.max(...songs.map((s) => s.streams || 0)));
   setTotal(0);
   setTimeout(() => setTotal(data.totalStreams), 250);
-  $('runningTotal').textContent = fmt.format(data.totalStreams);
   $('stamp').textContent = `Spotify-Streams, Stand ${day(data.updated, { day: 'numeric', month: 'long', year: 'numeric' })}`;
 
   /* ---------- Meilensteine: naechste runde Zahl ---------- */
@@ -125,18 +123,32 @@
   const journey = $('start');
   const stage = journey.querySelector('.stage');
   let step = 1;
+  // Rastpunkte: Startseite und jeder Song. Der Browser haelt beim Wischen an jedem an.
+  const stops = [null, ...songs].map(() => el('i', 'stop'));
+  journey.append(...stops);
   function measure() {
-    step = Math.round(stage.offsetHeight * 0.72);
+    step = stage.offsetHeight; // ein Wisch = ein Song
     journey.style.height = `${step * N + stage.offsetHeight}px`;
+    stops.forEach((n, i) => { n.style.top = `${i * step}px`; });
     wake();
   }
-  const go = (i) => scrollTo({ top: journey.offsetTop + i * step, behavior: calm.matches ? 'auto' : 'smooth' });
-
-  /* Seitlich wischen blaettert ebenfalls; senkrecht bleibt normales Scrollen */
-  $('hint').onclick = () => go(1);
-  let touch = null;
+  // 0 = Startseite, 1 bis N = Songs, N + 1 = Seitenende
+  const go = (i) => scrollTo({ top: i > N ? document.documentElement.scrollHeight : journey.offsetTop + i * step, behavior: calm.matches ? 'auto' : 'smooth' });
   let aim = 0;
-  let swipedAt = -1e4;
+  let turnedAt = -1e4;
+  function turn(dir) {
+    // Bei schnellem Blaettern vom letzten Ziel aus weiterzaehlen, nicht von der Zwischenposition
+    const now = performance.now();
+    const atEnd = scrollY > journey.offsetTop + N * step + 4;
+    const at = now - turnedAt < 700 ? aim : atEnd ? N + 1 : Math.round((scrollY - journey.offsetTop) / step);
+    aim = clamp(at + dir, 0, N + 1);
+    turnedAt = now;
+    go(aim);
+  }
+  $('hint').onclick = () => go(1);
+
+  /* Seitlich wischen blaettert ebenfalls; senkrecht rastet der Browser selbst ein */
+  let touch = null;
   stage.addEventListener('touchstart', (e) => {
     touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
@@ -146,31 +158,65 @@
     const dy = e.changedTouches[0].clientY - touch.y;
     touch = null;
     if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    // Bei schnellem Wischen vom letzten Ziel aus weiterzaehlen, nicht von der Zwischenposition
-    const now = performance.now();
-    const at = now - swipedAt < 700 ? aim : Math.round((scrollY - journey.offsetTop) / step);
-    if (at > N) return;
-    aim = clamp(at + (dx < 0 ? 1 : -1), 0, N);
-    swipedAt = now;
-    go(aim);
+    turn(dx < 0 ? 1 : -1);
   }, { passive: true });
 
-  const yearOf = (s) => s.released.slice(0, 4);
-  const yearButtons = new Map();
-  songs.forEach((s, i) => {
-    const y = yearOf(s);
-    if (yearButtons.has(y)) return;
-    const b = el('button', '', y);
-    b.type = 'button';
-    b.onclick = () => go(i + 1);
-    yearButtons.set(y, b);
-    $('years').append(b);
-  });
+  /* Mausrad und Trackpad: eine Bewegung = ein Song, Nachlauf wird ignoriert */
+  let wheelT = -1e4;
+  let wheelD = 0;
+  let wheelTurn = -1e4;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    const d = e.deltaMode ? raw * 30 : raw;
+    const now = performance.now();
+    const fresh = now - wheelT > 140 || Math.abs(d) > Math.abs(wheelD) * 1.6 + 4 || d * wheelD < 0;
+    wheelT = now;
+    wheelD = d;
+    if (Math.abs(d) < 3 || now - wheelTurn < 420) return;
+    if (!fresh && !(now - wheelTurn > 750 && Math.abs(d) >= 40)) return;
+    wheelTurn = now;
+    turn(Math.sign(d));
+  }, { passive: false });
+
+  /* ---------- Einrasten: Cover federt, Handy tickt ---------- */
+  let tick = () => {};
+  if (navigator.vibrate) {
+    tick = () => { if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(14); };
+  } else if (matchMedia('(pointer: coarse)').matches) {
+    // iPhone kennt kein vibrate; ein unsichtbarer Schalter loest dort je nach iOS-Version einen Tick aus
+    const label = el('label');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.setAttribute('switch', '');
+    label.append(box);
+    label.style.display = 'none';
+    document.head.append(label);
+    tick = () => label.click();
+  }
+  let landed = 0;
+  function land(i) {
+    if (i === landed) return;
+    landed = i;
+    tick();
+    if (!i) return;
+    const { node } = covers[i - 1];
+    node.classList.remove('lock');
+    void node.offsetWidth;
+    node.classList.add('lock');
+  }
 
   /* ---------- Aktueller Song ---------- */
   let active = -1;
   const nowHeart = window.fans.button();
   $('nowHeart').replaceWith(nowHeart);
+  function meta(s) {
+    const place = window.fans.place(s.id);
+    $('nowMeta').replaceChildren(`${s.artists.join(', ')}, ${day(s.released, { month: 'long', year: 'numeric' })}`);
+    if (place) $('nowMeta').append(el('b', '', `Fan-Favorit Nr. ${place}`));
+  }
+  window.fans.onchange = () => { if (active >= 0) meta(songs[active]); };
   let swapTimer;
   function setActive(i) {
     if (i === active) return;
@@ -181,7 +227,7 @@
     clearTimeout(swapTimer);
     swapTimer = setTimeout(() => {
       $('nowTitle').textContent = s.title;
-      $('nowMeta').textContent = `${s.artists.join(', ')}, ${day(s.released, { month: 'long', year: 'numeric' })}`;
+      meta(s);
       $('nowLink').href = link(s);
       window.fans.set(nowHeart, s);
       $('nowLink').setAttribute('aria-label', `${s.title} auf Spotify hören`);
@@ -189,7 +235,6 @@
     }, 160);
     setNow(s.streams || 0);
     goal($('nowGoal'), s.streams);
-    yearButtons.forEach((b, y) => (y === yearOf(s) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
   }
 
   /* ---------- Raumfarbe: weiche Blende zwischen zwei Covern ---------- */
@@ -259,10 +304,9 @@
     const on = clamp((p - 0.45) * 2.4, 0, 1);
     $('now').style.opacity = on;
     $('now').style.visibility = on ? 'visible' : 'hidden';
-    $('years').style.opacity = on;
-    $('years').style.visibility = on ? 'visible' : 'hidden';
-    document.querySelector('.top').classList.toggle('solid', scrollY > journey.offsetHeight - 90);
-    $('running').classList.toggle('on', p > 0.6);
+    document.querySelector('.top').classList.toggle('solid', scrollY > journey.offsetTop + N * step + 20);
+    const near = Math.round(at);
+    if (Math.abs(at - near) < 0.05 && Math.abs(p - near) < 0.1) land(near);
     if (p > 0.4) setActive(clamp(Math.round(p) - 1, 0, N - 1));
 
     if (p !== target || Math.abs(mx - tx) > 0.002 || Math.abs(my - ty) > 0.002) raf = requestAnimationFrame(frame);
@@ -279,42 +323,7 @@
     }, { passive: true });
   }
 
-  /* ---------- Liste ---------- */
-  function renderList(mode) {
-    const byStreams = (a, b) => (b.streams || 0) - (a.streams || 0);
-    const order = mode === 'top' ? [...songs].sort(byStreams)
-      : mode === 'fans' ? [...songs].sort((a, b) => window.fans.count(b.id) - window.fans.count(a.id) || byStreams(a, b))
-        : songs;
-    $('list').replaceChildren(...order.map((s) => {
-      const li = el('li');
-      const a = el('a');
-      a.href = link(s);
-      a.target = '_blank';
-      a.rel = 'noopener';
-      const img = new Image(64, 64);
-      img.loading = 'lazy';
-      img.alt = '';
-      if (s.cover) img.src = s.cover;
-      const name = el('span');
-      name.append(el('strong', '', s.title), el('small', '', s.artists.join(', ')));
-      const num = el('span', 'num', streams(s));
-      num.setAttribute('aria-label', `${streams(s)} Streams`);
-      a.append(img, name, el('span', 'date', day(s.released, { month: 'short', year: 'numeric' })), num);
-      const heart = window.fans.button();
-      li.append(a, heart);
-      window.fans.set(heart, s);
-      return li;
-    }));
-  }
-  document.querySelectorAll('[data-sort]').forEach((b) => {
-    b.onclick = () => {
-      document.querySelectorAll('[data-sort]').forEach((o) => o.setAttribute('aria-pressed', o === b));
-      renderList(b.dataset.sort);
-    };
-  });
-  renderList('new');
-  window.fans.ready.then((ok) => { document.querySelector('[data-sort=fans]').hidden = !ok; });
   history.scrollRestoration = 'manual';
   measure();
-  if (location.hash === '#songs') $('songs').scrollIntoView();
+  document.documentElement.classList.add('snap');
 })();

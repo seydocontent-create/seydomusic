@@ -10,7 +10,7 @@
       e.preventDefault();
       status.textContent = '';
       dialog.showModal();
-      form.elements.name.focus();
+      if (matchMedia('(hover: hover)').matches) form.elements.name.focus();
     });
   });
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
@@ -29,35 +29,26 @@
     } catch {
       copy.textContent = 'Bitte von Hand kopieren';
     }
-    setTimeout(() => { copy.textContent = 'Kopieren'; }, 2500);
+    setTimeout(() => { copy.textContent = 'Adresse kopieren'; }, 2500);
   });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
     if (f._gotcha) return;
-    const endpoint = form.dataset.endpoint;
-
-    if (!endpoint) {
-      const body = `${f.message}\n\n${f.name}\n${f.email}`;
-      location.href = `mailto:${MAIL}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = `Dein Mailprogramm öffnet sich mit der fertigen Nachricht, dort noch auf Senden drücken. Falls nichts passiert, schreib direkt an ${MAIL}.`;
-      return;
-    }
-
     send.disabled = true;
     status.textContent = 'Wird gesendet …';
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(`${window.fans.api}/contact`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(f),
       });
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      status.textContent = 'Danke, deine Nachricht ist raus.';
-    } catch {
-      status.textContent = `Das hat nicht geklappt. Schreib bitte direkt an ${MAIL}.`;
+      status.textContent = 'Danke, deine Nachricht ist bei mir angekommen.';
+    } catch (err) {
+      status.textContent = err.message === '429' ? 'Das waren viele Nachrichten auf einmal. Versuch es in einer Minute nochmal.' : 'Das hat nicht geklappt, dein Text ist noch da. Versuch es nochmal oder schreib mir unten direkt.';
     } finally {
       send.disabled = false;
     }

@@ -85,6 +85,24 @@ async function telegramUpdate(req, env) {
   return [200, {}];
 }
 
+// Kontaktformular: geht ohne Zwischenspeichern in den Telegram-Chat
+async function contact(req, env) {
+  const f = await req.json();
+  const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  if (f._gotcha) return [200, { ok: true }];
+  const name = clean(f.name, 100).replace(/\s+/g, ' ');
+  const email = clean(f.email, 200);
+  const message = clean(f.message, 3000);
+  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return [400, { error: 'ungueltig' }];
+  const chat = env.TELEGRAM_TOKEN && (await env.DB.prepare('SELECT chat FROM notify WHERE id = 1').first('chat'));
+  if (!chat) return [503, { error: 'nicht verbunden' }];
+  const sent = await telegram(env, 'sendMessage', {
+    chat_id: chat, link_preview_options: { is_disabled: true },
+    text: `✉️ Nachricht über deine Website\n\nVon: ${name}\nAntwort an: ${email}\n\n${message}\n\n(Von einem Besucher geschrieben, Links nur öffnen, wenn du der Person traust.)`,
+  });
+  return sent.ok ? [200, { ok: true }] : [502, { error: 'nicht zugestellt' }];
+}
+
 async function likeCounts(db) {
   const { results } = await db.prepare('SELECT song, COUNT(*) AS n FROM likes GROUP BY song').all();
   return Object.fromEntries(results.map((r) => [r.song, r.n]));
@@ -158,6 +176,10 @@ export default {
       if (req.method === 'GET' && pathname === '/zahlen') return json(...(await numbers(req, env)));
       if (req.method === 'POST' && pathname === '/telegram/verbinden') return json(...(await setupTelegram(req, env)));
       if (req.method === 'POST' && allowed && pathname === '/like') return json(...(await like(req, env, ctx)));
+      if (req.method === 'POST' && allowed && pathname === '/contact') {
+        if (env.CONTACT_LIMIT && !(await env.CONTACT_LIMIT.limit({ key: ip })).success) return json(429, { error: 'zu schnell' });
+        return json(...(await contact(req, env)));
+      }
       if (req.method === 'POST' && allowed && pathname === '/visit') {
         ctx.waitUntil(visit(req, env, ip));
         return new Response(null, { status: 204, headers });

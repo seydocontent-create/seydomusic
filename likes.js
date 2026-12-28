@@ -20,9 +20,19 @@ window.fans = (() => {
   }
   function drawAll() {
     for (const b of buttons) (b.isConnected ? draw(b) : buttons.delete(b));
+    fans.onchange?.();
+  }
+
+  // Platz 1 bis 3 bei den Herzen, sonst 0; bei zu vielen Gleichstaenden gibt es keinen Platz
+  function place(id) {
+    const n = count(id);
+    const all = Object.values(counts || {});
+    if (!n || all.filter((c) => c >= n).length > 3) return 0;
+    return all.filter((c) => c > n).length + 1;
   }
 
   async function toggle(b) {
+    if (!counts) return;
     const id = b.dataset.song;
     const on = !mine.has(id);
     const before = count(id);
@@ -67,5 +77,6 @@ window.fans = (() => {
     .catch(() => false);
   if (API) fetch(`${API}/visit`, { method: 'POST' }).catch(() => {});
 
-  return { button, set, count, ready };
+  const fans = { button, set, place, ready, api: API };
+  return fans;
 })();
