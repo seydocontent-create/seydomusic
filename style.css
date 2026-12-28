@@ -158,31 +158,32 @@ a { color: inherit; }
 
 .contact {
   margin: auto; width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain;
-  padding: clamp(22px, 4vw, 44px); border: 0; border-radius: 4px; background: var(--ink); color: #171312;
+  padding: clamp(22px, 4vw, 44px); border: 1px solid var(--line); border-radius: 4px; background: #0d0c0c; color: var(--ink); color-scheme: dark;
 }
-.contact::backdrop { background: rgb(13 12 12 / .6); backdrop-filter: blur(14px); }
+.contact::backdrop { background: rgb(13 12 12 / .5); backdrop-filter: blur(14px); }
 .contact[open] { animation: rise .45s cubic-bezier(.2, .8, .2, 1); }
 @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.97); } }
-.contact :focus-visible { outline-color: #171312; outline-offset: 3px; }
-.contact h2 { font-size: clamp(38px, 7vw, 64px); letter-spacing: -.055em; line-height: 1; font-weight: 600; }
+.contact :focus-visible { outline-offset: 3px; }
+.contact h2 { font-size: clamp(38px, 9vw, 76px); letter-spacing: -.06em; line-height: 1; font-weight: 600; }
 .contact .close { float: right; }
 .contact .close { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .lead { margin: 10px 0 24px; max-width: 34em; }
-.direct { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 1px solid #1713122e; }
+.direct { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
 .direct p { width: 100%; font-weight: 600; }
-.direct a, .direct button { font: inherit; color: inherit; background: none; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px; border: 1px solid #171312; border-radius: 99px; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
-.direct a:hover, .direct button:hover { background: #171312; color: var(--ink); }
+.direct a, .direct button { font: inherit; color: inherit; background: none; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px; border: 1px solid rgb(246 241 236 / .45); border-radius: 99px; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.direct a:hover, .direct button:hover { background: var(--ink); color: #0d0c0c; }
 .direct svg { width: 20px; height: 20px; }
-.fine { margin-top: 18px; font-size: 14px; color: #5f544e; }
+.fine { margin-top: 18px; font-size: 14px; color: var(--soft); }
 .contact form, .contact label { display: grid; gap: 6px; }
 .contact form { gap: 18px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .contact input, .contact textarea {
-  font: inherit; color: inherit; width: 100%; padding: 11px 12px; background: #fff; border: 1px solid #8d827b; border-radius: 3px; resize: vertical;
+  font: inherit; color: inherit; width: 100%; padding: 11px 12px; background: rgb(246 241 236 / .06); border: 1px solid rgb(246 241 236 / .45); border-radius: 3px; resize: vertical;
 }
+.contact input:-webkit-autofill { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); box-shadow: 0 0 0 99px #1b1a1a inset; }
 .contact .trap { position: absolute; left: -9999px; width: 1px; }
-.send { font: inherit; font-weight: 600; justify-self: start; padding: 13px 24px; border: 0; border-radius: 99px; background: #171312; color: var(--ink); cursor: pointer; }
-.send:hover { background: #3a302c; }
+.send { font: inherit; font-weight: 600; justify-self: start; padding: 13px 24px; border: 0; border-radius: 99px; background: var(--ink); color: #0d0c0c; cursor: pointer; }
+.send:hover { background: #fff; }
 .send:disabled { opacity: .6; cursor: default; }
 .status:empty { display: none; }
 html:has(.contact[open]) { overflow: hidden; }

@@ -29,7 +29,7 @@
     } catch {
       copy.textContent = 'Bitte von Hand kopieren';
     }
-    setTimeout(() => { copy.textContent = 'Adresse kopieren'; }, 2500);
+    setTimeout(() => { copy.textContent = 'E-Mail kopieren'; }, 2500);
   });
 
   form.addEventListener('submit', async (e) => {
