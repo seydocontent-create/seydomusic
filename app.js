@@ -132,6 +132,29 @@
   }
   const go = (i) => scrollTo({ top: journey.offsetTop + i * step, behavior: calm.matches ? 'auto' : 'smooth' });
 
+  /* Seitlich wischen blaettert ebenfalls; senkrecht bleibt normales Scrollen */
+  $('hint').onclick = () => go(1);
+  let touch = null;
+  let aim = 0;
+  let swipedAt = -1e4;
+  stage.addEventListener('touchstart', (e) => {
+    touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.x;
+    const dy = e.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    // Bei schnellem Wischen vom letzten Ziel aus weiterzaehlen, nicht von der Zwischenposition
+    const now = performance.now();
+    const at = now - swipedAt < 700 ? aim : Math.round((scrollY - journey.offsetTop) / step);
+    if (at > N) return;
+    aim = clamp(at + (dx < 0 ? 1 : -1), 0, N);
+    swipedAt = now;
+    go(aim);
+  }, { passive: true });
+
   const yearOf = (s) => s.released.slice(0, 4);
   const yearButtons = new Map();
   songs.forEach((s, i) => {
@@ -229,6 +252,8 @@
     $('hero').style.opacity = intro;
     $('hero').style.transform = still ? '' : `translate3d(0, ${-p * 90}px, 0) scale(${1 + p * 0.12})`;
     $('hero').style.visibility = intro ? 'visible' : 'hidden';
+    $('hint').style.opacity = intro;
+    $('hint').style.visibility = intro ? 'visible' : 'hidden';
     // Im Intro liegt der Tunnel hinter dem Namen
     $('tunnel').style.opacity = still ? 1 - intro : 0.55 + 0.45 * clamp(p * 1.6, 0, 1);
     const on = clamp((p - 0.45) * 2.4, 0, 1);
