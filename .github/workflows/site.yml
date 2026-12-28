@@ -41,13 +41,16 @@ jobs:
 
       - name: Website zusammenstellen
         run: |
+          # Entwurf mit offenen Stellen darf nie online gehen
+          if grep -n "<mark>" impressum.html datenschutz.html; then echo "Offene Stellen im Entwurf"; exit 1; fi
           mkdir _site
-          cp -r index.html style.css app.js contact.js likes.js assets data _site/
+          cp -r index.html impressum.html datenschutz.html style.css app.js contact.js likes.js assets data _site/
           # Neue Fassung = neue Adresse, damit Browser nie altes Skript mit neuer Seite mischen
           for f in style.css app.js contact.js likes.js; do
             v=$(sha256sum "$f" | cut -c1-10)
             sed -i "s/\"$f\"/\"$f?v=$v\"/" _site/index.html
             grep -q "$f?v=$v" _site/index.html
+            [ "$f" != style.css ] || sed -i "s/\"$f\"/\"$f?v=$v\"/" _site/impressum.html _site/datenschutz.html
           done
 
       - uses: actions/configure-pages@v5
