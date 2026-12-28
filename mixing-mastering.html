@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mixing und Mastering – seydo</title>
+<meta name="description" content="Mixing und Mastering für deinen Song von seydo. Preise ansehen und direkt anfragen.">
+<meta name="theme-color" content="#0d0c0c">
+<meta name="fan-api" content="https://seydo-fans.seydomusic.workers.dev">
+<link rel="canonical" href="https://seydomusic.com/mixing-mastering.html">
+<link rel="icon" href="assets/seydo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="legal services">
+<header>
+  <a class="mark" href="./">seydo</a>
+  <nav aria-label="Menü"><a href="./">Zurück zur Musik</a></nav>
+</header>
+<main>
+<h1>Mixing und Mastering</h1>
+<p class="intro">Du hast den Song aufgenommen, ich kümmere mich um den Klang. Such dir aus, was du brauchst, und schick mir eine Anfrage.</p>
+
+<ul class="offers">
+  <li class="best">
+    <div><h2>Mixing und Mastering</h2><p>Von den einzelnen Spuren bis zum fertigen Song. Günstiger als beides einzeln.</p></div>
+    <div class="cost">
+      <p class="old"><span class="sr">Später </span><s>199,99 €</s> <span class="save">20 € sparen</span></p>
+      <p class="price"><span class="sr">Jetzt </span>179,99 €</p>
+    </div>
+    <a class="pick" href="mailto:seydomusic@gmail.com" data-paket="mixmaster" aria-label="Mixing und Mastering anfragen">Anfragen</a>
+  </li>
+  <li>
+    <div><h2>Mixing</h2><p>Ich bringe Vocals und Beat zusammen: Lautstärken, Klang und Effekte.</p></div>
+    <div class="cost">
+      <p class="old"><span class="sr">Später </span><s>159,99 €</s> <span class="save">10 € sparen</span></p>
+      <p class="price"><span class="sr">Jetzt </span>149,99 €</p>
+    </div>
+    <a class="pick" href="mailto:seydomusic@gmail.com" data-paket="mix" aria-label="Mixing anfragen">Anfragen</a>
+  </li>
+  <li>
+    <div><h2>Mastering</h2><p>Dein Mix steht schon? Dann mache ich ihn bereit für den Release.</p></div>
+    <div class="cost">
+      <p class="old"><span class="sr">Später </span><s>44,99 €</s> <span class="save">5 € sparen</span></p>
+      <p class="price"><span class="sr">Jetzt </span>39,99 €</p>
+    </div>
+    <a class="pick" href="mailto:seydomusic@gmail.com" data-paket="master" aria-label="Mastering anfragen">Anfragen</a>
+  </li>
+</ul>
+<p class="small">Startpreise bis 31. Januar 2027, danach gelten die durchgestrichenen Preise. Alle Preise sind Endpreise und gelten pro Song.</p>
+</main>
+<p class="back"><a href="impressum.html">Impressum</a></p>
+
+<dialog class="contact" id="request" aria-labelledby="requestTitle">
+  <button class="close" type="button" aria-label="Fenster schließen">Schließen</button>
+  <h2 id="requestTitle">Anfrage</h2>
+  <p class="lead"><strong class="chosen" id="requestPrice"></strong> Die Anfrage ist kostenlos und unverbindlich. Ich melde mich per E-Mail, dann klären wir alles Weitere.</p>
+  <form id="requestForm">
+    <div class="pair">
+      <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Deine E-Mail <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    </div>
+    <label>Link zu deinen Dateien (optional) <span class="tip" id="linkTip"></span><input name="link" maxlength="500" inputmode="url" autocapitalize="off" placeholder="https://"></label>
+    <label>Erzähl mir vom Song <textarea name="message" rows="4" maxlength="2200" required></textarea></label>
+    <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="send" type="submit">Anfrage senden</button>
+    <p class="status" id="requestStatus" role="status"></p>
+  </form>
+  <p class="fine">Deine Anfrage wird über Cloudflare verarbeitet und nach spätestens 90 Tagen gelöscht. Mehr dazu unter <a href="datenschutz.html">Datenschutz</a>.</p>
+</dialog>
+<script src="anfrage.js" defer></script>
+</body>
+</html>
