@@ -60,7 +60,6 @@
   const setNow = odometer($('nowStreams'), Math.max(...songs.map((s) => s.streams || 0)));
   setTotal(0);
   setTimeout(() => setTotal(data.totalStreams), 250);
-  $('stamp').textContent = `Spotify-Streams, Stand ${day(data.updated, { day: 'numeric', month: 'long', year: 'numeric' })}`;
 
   /* ---------- Meilensteine: naechste runde Zahl ---------- */
   function goal(node, value) {
@@ -117,16 +116,15 @@
     stops.forEach((n, i) => { n.style.top = `${i * step}px`; });
     wake();
   }
-  // 0 = Startseite, 1 bis N = Songs, N + 1 = Seitenende
-  const go = (i) => scrollTo({ top: i > N ? document.documentElement.scrollHeight : journey.offsetTop + i * step, behavior: calm.matches ? 'auto' : 'smooth' });
+  // 0 = Startseite, 1 bis N = Songs
+  const go = (i) => scrollTo({ top: journey.offsetTop + i * step, behavior: calm.matches ? 'auto' : 'smooth' });
   let aim = 0;
   let turnedAt = -1e4;
   function turn(dir) {
     // Bei schnellem Blaettern vom letzten Ziel aus weiterzaehlen, nicht von der Zwischenposition
     const now = performance.now();
-    const atEnd = scrollY > journey.offsetTop + N * step + 4;
-    const at = now - turnedAt < 700 ? aim : atEnd ? N + 1 : Math.round((scrollY - journey.offsetTop) / step);
-    aim = clamp(at + dir, 0, N + 1);
+    const at = now - turnedAt < 700 ? aim : Math.round((scrollY - journey.offsetTop) / step);
+    aim = clamp(at + dir, 0, N);
     turnedAt = now;
     go(aim);
   }
@@ -317,7 +315,6 @@
     covers.forEach((c, i) => c.node.style.setProperty('--tap', i + 1 === Math.round(p) ? rest : 0));
     $('nowLink').style.visibility = rest ? 'visible' : 'hidden';
     if (p === target) tint();
-    document.querySelector('.top').classList.toggle('solid', scrollY > journey.offsetTop + N * step + 20);
     const near = Math.round(at);
     if (Math.abs(at - near) < 0.05 && Math.abs(p - near) < 0.1) land(near);
     if (p > 0.4) setActive(clamp(Math.round(p) - 1, 0, N - 1));
