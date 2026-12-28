@@ -3,3 +3,7 @@ __pycache__/
 .claude/
 _site/
 data/*.tmp
+api/.wrangler/
+api/.dev.vars
+.private/
+node_modules/

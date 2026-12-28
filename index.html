@@ -14,6 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="fan-api" content="https://seydo-fans.seydomusic.workers.dev">
 <link rel="canonical" href="https://seydomusic.com/">
 <link rel="icon" href="assets/seydo.jpg">
 <link rel="stylesheet" href="style.css">
@@ -69,6 +70,7 @@
           <div class="now-actions">
             <a id="nowLink" target="_blank" rel="noopener">Auf Spotify hören</a>
             <button type="button" id="nowShare">Teilen</button>
+            <span id="nowHeart"></span>
           </div>
         </div>
         <div class="now-streams">
@@ -87,6 +89,7 @@
       <div class="sort" role="group" aria-label="Sortierung">
         <button type="button" data-sort="new" aria-pressed="true">Neueste</button>
         <button type="button" data-sort="top" aria-pressed="false">Meiste Streams</button>
+        <button type="button" data-sort="fans" aria-pressed="false" hidden>Fan-Favoriten</button>
       </div>
     </div>
     <ol id="list"></ol>
@@ -128,6 +131,7 @@
 </dialog>
 <noscript><p class="notice">Bitte JavaScript aktivieren oder <a href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6">seydo direkt auf Spotify hören</a>.</p></noscript>
 <script src="contact.js" defer></script>
+<script src="likes.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

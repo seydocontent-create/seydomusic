@@ -1,0 +1,13 @@
+name = "seydo-fans"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "seydo-fans"
+database_id = "3550efae-7a75-4db4-810c-8092302fe8ba"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 40, period = 60 }

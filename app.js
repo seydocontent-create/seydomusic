@@ -146,6 +146,8 @@
 
   /* ---------- Aktueller Song ---------- */
   let active = -1;
+  const nowHeart = window.fans.button();
+  $('nowHeart').replaceWith(nowHeart);
   let swapTimer;
   function setActive(i) {
     if (i === active) return;
@@ -158,6 +160,7 @@
       $('nowTitle').textContent = s.title;
       $('nowMeta').textContent = `${s.artists.join(', ')}, ${day(s.released, { month: 'long', year: 'numeric' })}`;
       $('nowLink').href = link(s);
+      window.fans.set(nowHeart, s);
       $('nowLink').setAttribute('aria-label', `${s.title} auf Spotify hören`);
       box.classList.remove('swap');
     }, 160);
@@ -253,7 +256,10 @@
 
   /* ---------- Liste ---------- */
   function renderList(mode) {
-    const order = mode === 'top' ? [...songs].sort((a, b) => (b.streams || 0) - (a.streams || 0)) : songs;
+    const byStreams = (a, b) => (b.streams || 0) - (a.streams || 0);
+    const order = mode === 'top' ? [...songs].sort(byStreams)
+      : mode === 'fans' ? [...songs].sort((a, b) => window.fans.count(b.id) - window.fans.count(a.id) || byStreams(a, b))
+        : songs;
     $('list').replaceChildren(...order.map((s) => {
       const li = el('li');
       const a = el('a');
@@ -269,7 +275,9 @@
       const num = el('span', 'num', streams(s));
       num.setAttribute('aria-label', `${streams(s)} Streams`);
       a.append(img, name, el('span', 'date', day(s.released, { month: 'short', year: 'numeric' })), num);
-      li.append(a);
+      const heart = window.fans.button();
+      li.append(a, heart);
+      window.fans.set(heart, s);
       return li;
     }));
   }
@@ -280,6 +288,7 @@
     };
   });
   renderList('new');
+  window.fans.ready.then((ok) => { document.querySelector('[data-sort=fans]').hidden = !ok; });
   history.scrollRestoration = 'manual';
   measure();
   if (location.hash === '#songs') $('songs').scrollIntoView();

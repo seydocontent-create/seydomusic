@@ -113,9 +113,22 @@ footer .social svg { width: 30px; height: 30px; }
 .sort button { font: inherit; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--soft); padding: 8px 0; cursor: pointer; }
 .sort button[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }
 #list { list-style: none; padding: 0; }
+#list li { display: flex; align-items: center; gap: 18px; border-top: 1px solid var(--line); }
+.heart { font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 46px; min-width: 46px; padding: 0 6px; }
+.heart[hidden] { display: none; }
+.heart svg { width: 25px; height: 25px; flex: none; overflow: visible; }
+.heart path { fill: transparent; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
+.heart:hover path { fill: rgb(246 241 236 / .25); }
+.heart[aria-pressed=true] path { fill: #f0445a; stroke: #f0445a; }
+.heart.pop svg { animation: beat .5s cubic-bezier(.2, .8, .2, 1); }
+.heart.pop svg { filter: drop-shadow(0 0 14px rgb(240 68 90 / .8)); }
+@keyframes beat { 0% { transform: scale(.6); } 45% { transform: scale(1.45); } 100% { transform: none; } }
+#list .heart { width: 5em; justify-content: flex-start; }
+.now-actions .heart { border: 0; padding: 0 8px; }
+.now-actions .heart:hover { background: none; color: inherit; }
 #list a {
   position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) 9em 8em; gap: 22px; align-items: center;
-  padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none;
+  padding: 12px 0; flex: 1; min-width: 0; text-decoration: none;
 }
 #list img { width: 64px; height: 64px; display: block; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 #list a:hover img { transform: scale(1.5) rotate(-3deg); z-index: 1; }
@@ -181,6 +194,9 @@ html:has(.contact[open]) { overflow: hidden; }
   #list a { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; }
   #list img { width: 56px; height: 56px; }
   #list .date { display: none; }
+  #list li { gap: 6px; }
+  #list .heart { width: 3.700em; padding: 0 0 0 6px; }
+  .sort { gap: 18px; flex-wrap: wrap; }
 }
 /* flache Fenster, z. B. Handy quer */
 @media (max-height: 520px) and (min-width: 520px) {

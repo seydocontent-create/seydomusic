@@ -3,6 +3,8 @@
 - `index.html`, `style.css`, `app.js`: die Website
 - `contact.js`: Kontaktfenster
 - `assets/share.jpg`: Vorschaubild beim Teilen des Links
+- `likes.js`: Herzen und Fan-Favoriten
+- `api/`: Dienst für Herzen und Besucherzahl (Cloudflare Worker + D1-Datenbank)
 - `data/songs.json`: Songs, Streams, Stand (wird automatisch geschrieben)
 - `scripts/update.py`: holt Streams und neue Releases von Spotify
 - `.github/workflows/site.yml`: läuft zweimal täglich, aktualisiert und veröffentlicht
@@ -27,6 +29,9 @@
 ## Kontaktformular
 Ohne weitere Einrichtung öffnet „Nachricht senden“ das Mailprogramm des Besuchers mit fertiger Mail.
 Für Direktversand bei einem Formular-Dienst (z. B. Formspree) ein Formular anlegen und dessen Adresse in `index.html` bei `data-endpoint` eintragen. Den Dienst dann in der Datenschutzerklärung nennen.
+
+## Herzen und Besucher
+Änderungen am Dienst veröffentlichen: in `api/` `npx wrangler deploy` ausführen. Die private Besucherseite liegt unter `/besucher#SCHLÜSSEL`, der Schlüssel steht nur lokal in `.private/admin-key`.
 
 ## Von Hand aktualisieren
 `python3 scripts/update.py` (braucht Google Chrome)
