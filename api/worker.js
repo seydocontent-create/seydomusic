@@ -35,10 +35,13 @@ async function telegram(env, method, body) {
 const pairCode = async (env) => (await sha(`start|${env.ADMIN_KEY}`)).slice(0, 12);
 const hookSecret = async (env) => (await sha(`hook|${env.ADMIN_KEY}`)).slice(0, 48);
 
-// kind: 'visits' oder 'hearts'
+// kind: 'visits' oder 'hearts'; jede Art hat ihr eigenes Limit je 10 Minuten
+const MAX = { visits: 5, hearts: 20 };
+const SENT = { visits: 'sent', hearts: 'sent_hearts' };
 async function tell(env, kind, text) {
   if (!env.TELEGRAM_TOKEN) return;
-  const free = await env.DB.prepare('UPDATE notify SET sent = sent + 1 WHERE id = 1 AND chat IS NOT NULL AND sent < 5 RETURNING chat').first();
+  const col = SENT[kind];
+  const free = await env.DB.prepare(`UPDATE notify SET ${col} = ${col} + 1 WHERE id = 1 AND chat IS NOT NULL AND ${col} < ? RETURNING chat`).bind(MAX[kind]).first();
   if (free) await telegram(env, 'sendMessage', { chat_id: free.chat, text });
   else await env.DB.prepare(`UPDATE notify SET ${kind} = ${kind} + 1 WHERE id = 1 AND chat IS NOT NULL`).run();
 }
@@ -47,7 +50,7 @@ async function tell(env, kind, text) {
 async function digest(env) {
   if (!env.TELEGRAM_TOKEN) return;
   const row = await env.DB.prepare('SELECT chat, visits, hearts FROM notify WHERE id = 1').first();
-  await env.DB.prepare('UPDATE notify SET sent = 0, visits = visits - ?, hearts = hearts - ? WHERE id = 1').bind(row.visits, row.hearts).run();
+  await env.DB.prepare('UPDATE notify SET sent = 0, sent_hearts = 0, visits = visits - ?, hearts = hearts - ? WHERE id = 1').bind(row.visits, row.hearts).run();
   const parts = [];
   if (row.visits) parts.push(`👀 ${fmt(row.visits)} ${row.visits === 1 ? 'weiterer Besucher' : 'weitere Besucher'}`);
   if (row.hearts) parts.push(`❤️ ${fmt(row.hearts)} ${row.hearts === 1 ? 'weiteres Herz' : 'weitere Herzen'}`);
@@ -70,7 +73,7 @@ async function telegramUpdate(req, env) {
   const text = message?.text || '';
   if (!chat) return [200, {}];
   if (text === `/start ${await pairCode(env)}`) {
-    await env.DB.prepare('UPDATE notify SET chat = ?, sent = 0, visits = 0, hearts = 0 WHERE id = 1').bind(chat).run();
+    await env.DB.prepare('UPDATE notify SET chat = ?, sent = 0, sent_hearts = 0, visits = 0, hearts = 0 WHERE id = 1').bind(chat).run();
     await telegram(env, 'sendMessage', { chat_id: chat, text: 'Verbunden! Ab jetzt melde ich mich, wenn jemand auf seydomusic.com ist oder einen Song liked.\n\nMit /stand bekommst du die aktuellen Zahlen.' });
   } else if (text === '/stand' && chat === (await env.DB.prepare('SELECT chat FROM notify WHERE id = 1').first('chat'))) {
     const n = await env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS total, COALESCE(SUM(CASE WHEN day = ? THEN n END), 0) AS heute FROM days').bind(today()).first();

@@ -35,3 +35,6 @@ Für Direktversand bei einem Formular-Dienst (z. B. Formspree) ein Formular anle
 
 ## Von Hand aktualisieren
 `python3 scripts/update.py` (braucht Google Chrome)
+
+## Telegram
+Bot verbinden oder Schlüssel wechseln: `bash api/telegram.sh`. Je 10 Minuten kommen höchstens 5 Besuche und 20 Herzen einzeln, der Rest als Zusammenfassung.
