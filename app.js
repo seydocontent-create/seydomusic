@@ -224,22 +224,32 @@
 
   /* ---------- Raumfarbe: weiche Blende zwischen zwei Covern ---------- */
   const ctx = $('room').getContext('2d', { willReadFrequently: true });
-  // Durchschnittsfarbe des Raums, abgedunkelt: Rand der Seite und Leisten des Browsers
+  const mix = document.createElement('canvas');
+  mix.width = mix.height = 40;
+  const raw = mix.getContext('2d');
+  const dark = ctx.createLinearGradient(0, 0, 0, 40);
+  for (const [at, a] of [[0, .74], [.2, .66], [.35, .42], [.5, .45], [.66, .72], [1, .86]]) dark.addColorStop(at, `rgb(13 12 12 / ${a})`);
+  function paint(img, alpha) {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    raw.globalAlpha = alpha;
+    raw.drawImage(img, 0, 0, 40, 40);
+  }
+  function show() {
+    ctx.drawImage(mix, 0, 0);
+    ctx.fillStyle = dark;
+    ctx.fillRect(0, 0, 40, 40);
+  }
+  // Durchschnittsfarbe fuer Browser, die ihre Leisten einfarbig fuellen
   let edge = '';
   function tint() {
     const px = ctx.getImageData(0, 0, 40, 40).data;
     const sum = [0, 0, 0];
     for (let i = 0; i < px.length; i += 4) for (let k = 0; k < 3; k++) sum[k] += px[i + k];
-    const color = `rgb(${sum.map((v) => Math.round((v / 1600) * 0.34 + 9)).join(' ')})`;
+    const color = `rgb(${sum.map((v) => Math.round((v / 1600) * 0.8)).join(' ')})`;
     if (color === edge) return;
     edge = color;
     document.documentElement.style.setProperty('--edge', color);
     document.querySelector('meta[name=theme-color]').content = color;
-  }
-  function paint(img, alpha) {
-    if (!img || !img.complete || !img.naturalWidth) return;
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(img, 0, 0, 40, 40);
   }
   const imageAt = (i) => (i === 0 ? portrait : covers[i - 1]?.img);
 
@@ -289,6 +299,7 @@
     const lo = Math.floor(p);
     paint(imageAt(lo), 1);
     if (p > lo) paint(imageAt(lo + 1), p - lo);
+    show();
 
     const intro = clamp(1 - p * 1.9, 0, 1);
     $('hero').style.opacity = intro;

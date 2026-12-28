@@ -21,15 +21,8 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 2px; }
 
 /* Der Raum: das aktuelle Cover, auf 40 Pixel verkleinert und weich gezogen */
-#room, .shade { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#room { z-index: -2; inset: -20% -34%; width: 168%; height: 140%; filter: blur(46px) saturate(1.35); }
-/* ragt ueber den Bildschirm hinaus und laeuft oben und unten in die Randfarbe aus, damit keine Kante entsteht */
-.shade {
-  z-index: -1; inset: -20vh 0; height: auto;
-  background:
-    linear-gradient(var(--edge) 20vh, transparent calc(20vh + 150px), transparent calc(100% - 20vh - 240px), var(--edge) calc(100% - 20vh)),
-    linear-gradient(rgb(13 12 12 / .42), rgb(13 12 12 / .3) 50%, rgb(13 12 12 / .6));
-}
+/* Abdunklung ist mit hineingemalt: eine einzige Flaeche, die hinter die Leisten des Browsers reicht, also keine Kante */
+#room { position: fixed; pointer-events: none; z-index: -2; inset: -20% -34%; width: 168%; height: 140%; filter: blur(46px) saturate(1.35); }
 
 /* Anker ohne eigene Groesse: Safari (ab iOS 26) faerbt seine Leisten nach festen Elementen,
    die den Rand ausfuellen, und friert diese Farbe ein. So findet es keine und zeigt die Seite. */
@@ -41,7 +34,7 @@ a { color: inherit; }
   padding: calc(20px + env(safe-area-inset-top)) var(--pad) 20px;
   pointer-events: none;
 }
-.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -34px; background: linear-gradient(rgb(13 12 12 / .78), rgb(13 12 12 / .5) 55%, transparent); opacity: 0; transition: opacity .3s; }
+.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -34px; background: linear-gradient(transparent, rgb(13 12 12 / .72) 40%, rgb(13 12 12 / .5) 62%, transparent); opacity: 0; transition: opacity .3s; }
 .top.solid::before { opacity: 1; }
 .top a { pointer-events: auto; text-decoration: none; padding: 8px 0; }
 .mark { font-weight: 700; font-size: 20px; letter-spacing: -.04em; justify-self: start; }
@@ -148,7 +141,7 @@ a { color: inherit; }
 .now-actions .heart { padding: 0 6px 0 0; margin-left: -1px; }
 footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px;
-  position: relative; padding: 80px var(--pad) calc(var(--pad) + env(safe-area-inset-bottom)); background: rgb(13 12 12 / .62);
+  position: relative; padding: 80px var(--pad) calc(var(--pad) + env(safe-area-inset-bottom));
 }
 .follow { font-size: clamp(26px, 3.6vw, 56px); letter-spacing: -.04em; font-weight: 600; line-height: 1.05; text-decoration-thickness: 2px; text-underline-offset: .14em; }
 footer p { color: var(--soft); }
