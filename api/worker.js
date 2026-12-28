@@ -85,7 +85,8 @@ async function telegramUpdate(req, env) {
   return [200, {}];
 }
 
-// Kontaktformular: geht ohne Zwischenspeichern in den Telegram-Chat
+// Kontaktformular: Inhalt bleibt in der eigenen Datenbank, Telegram bekommt nur einen geheimen Link
+const KEEP = 90 * 86400000;
 async function contact(req, env) {
   const f = await req.json();
   const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -96,11 +97,28 @@ async function contact(req, env) {
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return [400, { error: 'ungueltig' }];
   const chat = env.TELEGRAM_TOKEN && (await env.DB.prepare('SELECT chat FROM notify WHERE id = 1').first('chat'));
   if (!chat) return [503, { error: 'nicht verbunden' }];
+  const token = hex(crypto.getRandomValues(new Uint8Array(24)));
+  const id = await sha(token);
+  await env.DB.prepare('INSERT INTO messages (id, created, name, email, message) VALUES (?, ?, ?, ?, ?)').bind(id, Date.now(), name, email, message).run();
   const sent = await telegram(env, 'sendMessage', {
     chat_id: chat, link_preview_options: { is_disabled: true },
-    text: `✉️ Nachricht über deine Website\n\nVon: ${name}\nAntwort an: ${email}\n\n${message}\n\n(Von einem Besucher geschrieben, Links nur öffnen, wenn du der Person traust.)`,
-  });
-  return sent.ok ? [200, { ok: true }] : [502, { error: 'nicht zugestellt' }];
+    text: `✉️ Neue Nachricht über deine Website\n\nLesen und antworten:\n${new URL(req.url).origin}/nachricht#${token}`,
+  }).catch(() => ({ ok: false }));
+  if (sent.ok) return [200, { ok: true }];
+  await env.DB.prepare('DELETE FROM messages WHERE id = ?').bind(id).run();
+  return [502, { error: 'nicht zugestellt' }];
+}
+
+async function message(req, env, remove) {
+  const { token } = await req.json();
+  if (!/^[0-9a-f]{48}$/.test(token)) return [404, { error: 'nicht gefunden' }];
+  const id = await sha(token);
+  if (remove) {
+    await env.DB.prepare('DELETE FROM messages WHERE id = ?').bind(id).run();
+    return [200, { ok: true }];
+  }
+  const row = await env.DB.prepare('SELECT created, name, email, message FROM messages WHERE id = ? AND created > ?').bind(id, Date.now() - KEEP).first();
+  return row ? [200, row] : [404, { error: 'nicht gefunden' }];
 }
 
 async function likeCounts(db) {
@@ -152,8 +170,19 @@ const PAGE = `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="v
 <b id="t">…</b><span id="s">Besucher insgesamt</span><table id="d"></table>
 <script>fetch('/zahlen',{headers:{'X-Key':location.hash.slice(1)}}).then(async r=>{if(!r.ok)throw 0;const x=await r.json();t.textContent=x.total.toLocaleString('de-DE');const L=Object.values(x.likes).reduce((a,b)=>a+b,0);s.textContent='Besucher insgesamt, '+L.toLocaleString('de-DE')+' Herzen';for(const r of x.days){const w=d.insertRow();w.insertCell().textContent=new Date(r.day).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});w.insertCell().textContent=r.n.toLocaleString('de-DE')}}).catch(()=>{t.textContent='–';s.textContent='Dieser Link stimmt nicht.'})</script></html>`;
 
+const MESSAGE = `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Nachricht</title>
+<style>body{background:#14100f;color:#f6f1ec;font:18px/1.55 "Helvetica Neue",Arial,sans-serif;max-width:600px;margin:0 auto;padding:44px 22px}h1{font-size:44px;letter-spacing:-.05em;line-height:1.05;margin:0 0 6px;overflow-wrap:anywhere}small{color:#f6f1ecb8;font-size:16px;overflow-wrap:anywhere}#m{white-space:pre-wrap;overflow-wrap:anywhere;margin:30px 0}a,button{font:inherit;display:inline-block;padding:11px 20px;border-radius:99px;border:1px solid #f6f1ec;color:inherit;background:none;text-decoration:none;cursor:pointer;margin:0 8px 10px 0}a{background:#f6f1ec;color:#14100f;font-weight:600}[hidden]{display:none}</style>
+<h1 id="n">Lädt …</h1><small id="e"></small><p id="m"></p><div id="b" hidden><a id="r">Per E-Mail antworten</a><button id="x">Löschen</button></div>
+<script>const $=i=>document.getElementById(i),post=p=>fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:location.hash.slice(1)})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const end=t=>{$('n').textContent=t;$('e').textContent=$('m').textContent='';$('b').hidden=true};
+post('/nachricht/lesen').then(d=>{$('n').textContent=d.name;$('e').textContent=d.email+', '+new Date(d.created).toLocaleString('de-DE',{dateStyle:'long',timeStyle:'short'});$('m').textContent=d.message;$('r').href='mailto:'+encodeURIComponent(d.email).replace('%40','@')+'?subject='+encodeURIComponent('Deine Nachricht an seydo');$('b').hidden=false}).catch(s=>end(s===404?'Diese Nachricht gibt es nicht mehr.':'Gerade nicht erreichbar. Lade die Seite neu.'));
+$('x').onclick=()=>{if(confirm('Nachricht endgültig löschen?'))post('/nachricht/loeschen').then(()=>end('Gelöscht.')).catch(()=>alert('Hat nicht geklappt.'))}</script></html>`;
+
 export default {
-  async scheduled(event, env) { await digest(env); },
+  async scheduled(event, env) {
+    await env.DB.prepare('DELETE FROM messages WHERE created < ?').bind(Date.now() - KEEP).run();
+    await digest(env);
+  },
   async fetch(req, env, ctx) {
     const { pathname } = new URL(req.url);
     const origin = req.headers.get('Origin');
@@ -166,14 +195,16 @@ export default {
     const json = (status, body) => Response.json(body, { status, headers });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     try {
-      if (req.method === 'GET' && pathname === '/besucher') {
-        return new Response(PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Referrer-Policy': 'no-referrer' } });
+      if (req.method === 'GET' && (pathname === '/besucher' || pathname === '/nachricht')) {
+        return new Response(pathname === '/besucher' ? PAGE : MESSAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Referrer-Policy': 'no-referrer' } });
       }
       const ip = req.headers.get('CF-Connecting-IP') || 'lokal';
       if (req.method === 'GET' && pathname === '/likes') return json(200, await likeCounts(env.DB));
       if (req.method === 'POST' && pathname === '/telegram') return json(...(await telegramUpdate(req, env)));
       if (env.LIMIT && !(await env.LIMIT.limit({ key: ip })).success) return json(429, { error: 'zu schnell' });
       if (req.method === 'GET' && pathname === '/zahlen') return json(...(await numbers(req, env)));
+      if (req.method === 'POST' && pathname === '/nachricht/lesen') return json(...(await message(req, env, false)));
+      if (req.method === 'POST' && pathname === '/nachricht/loeschen') return json(...(await message(req, env, true)));
       if (req.method === 'POST' && pathname === '/telegram/verbinden') return json(...(await setupTelegram(req, env)));
       if (req.method === 'POST' && allowed && pathname === '/like') return json(...(await like(req, env, ctx)));
       if (req.method === 'POST' && allowed && pathname === '/contact') {
