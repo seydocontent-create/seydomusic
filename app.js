@@ -81,24 +81,6 @@
   if (newest.cover) $('latestCover').src = newest.cover;
   $('latest').hidden = false;
 
-  /* ---------- Teilen ---------- */
-  const share = $('nowShare');
-  let shareTimer;
-  share.onclick = async () => {
-    const s = songs[Math.max(active, 0)];
-    const text = `${s.title} von ${s.artists.join(', ')}`;
-    try {
-      if (navigator.share) { await navigator.share({ title: text, text, url: link(s) }); return; }
-      await navigator.clipboard.writeText(link(s));
-      share.textContent = 'Link kopiert';
-    } catch (e) {
-      if (e.name === 'AbortError') return;
-      share.textContent = 'Hat nicht geklappt';
-    }
-    clearTimeout(shareTimer);
-    shareTimer = setTimeout(() => { share.textContent = 'Teilen'; }, 2200);
-  };
-
   /* ---------- Bilder erst laden, wenn sie in die Naehe kommen ---------- */
   const portrait = new Image();
   portrait.src = 'assets/seydo.jpg';
