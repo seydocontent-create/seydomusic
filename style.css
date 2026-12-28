@@ -4,9 +4,14 @@
   --line: rgb(246 241 236 / .18);
   --pad: clamp(18px, 3.2vw, 52px);
   --cover: min(50svh, 40vw);
+  --extra: 0px;
 }
+/* Randfarbe: passt sich dem Song an, faerbt auch die Leisten des Browsers */
+@property --edge { syntax: '<color>'; inherits: true; initial-value: #0d0c0c; }
+/* So viel Platz wird frei, wenn der Handy-Browser seine Leisten einklappt */
+@supports (height: 100dvh) { :root { --extra: calc(100dvh - 100svh); } }
 * { box-sizing: border-box; margin: 0; }
-html { background: #0d0c0c; -webkit-text-size-adjust: 100%; }
+html { background: var(--edge, #0d0c0c); transition: --edge .6s; -webkit-text-size-adjust: 100%; }
 body {
   color: var(--ink);
   font: 400 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -18,7 +23,13 @@ a { color: inherit; }
 /* Der Raum: das aktuelle Cover, auf 40 Pixel verkleinert und weich gezogen */
 #room, .shade { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #room { z-index: -2; inset: -12%; width: 124%; height: 124%; filter: blur(46px) saturate(1.35); }
-.shade { z-index: -1; background: linear-gradient(rgb(13 12 12 / .5), rgb(13 12 12 / .28) 45%, rgb(13 12 12 / .78)); }
+/* ragt ueber den Bildschirm hinaus und laeuft oben und unten in die Randfarbe aus, damit keine Kante entsteht */
+.shade {
+  z-index: -1; inset: -20vh 0; height: auto;
+  background:
+    linear-gradient(var(--edge) 20vh, transparent calc(20vh + 150px), transparent calc(100% - 20vh - 240px), var(--edge) calc(100% - 20vh)),
+    linear-gradient(rgb(13 12 12 / .42), rgb(13 12 12 / .3) 50%, rgb(13 12 12 / .6));
+}
 
 .top {
   position: fixed; z-index: 10; inset: 0 0 auto;
@@ -33,15 +44,15 @@ a { color: inherit; }
 .links { justify-self: end; }
 .links a:hover, .mark:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-.journey { position: relative; }
+.journey { position: relative; margin-bottom: var(--extra); }
 .stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 .snap { scroll-snap-type: y mandatory; }
 .snap footer { scroll-snap-align: end; scroll-snap-stop: always; }
-.stage { touch-action: pan-y; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.stage { touch-action: pan-y; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip visible; }
 
 .tunnel { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 44%; }
 .cover {
-  position: absolute; left: 50%; top: 44%;
+  position: absolute; left: 50%; top: calc(44% + var(--extra) * .44);
   width: var(--cover); aspect-ratio: 1; margin: calc(var(--cover) / -2) 0 0 calc(var(--cover) / -2);
   will-change: transform, opacity; visibility: hidden;
   box-shadow: 0 40px 90px rgb(0 0 0 / .45);
@@ -53,7 +64,7 @@ a { color: inherit; }
 .cover::after { content: ""; position: absolute; inset: 0; background: #0d0c0c; opacity: var(--dim, 0); }
 
 .hero {
-  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  position: absolute; inset: 0 0 calc(var(--extra) * -1); display: flex; flex-direction: column; justify-content: flex-end;
   padding: 0 var(--pad) calc(var(--pad) + env(safe-area-inset-bottom)); pointer-events: none;
 }
 .hero h1 { font-size: clamp(110px, 31vw, 620px); line-height: .74; letter-spacing: -.075em; font-weight: 700; margin-left: -.045em; padding-bottom: .2em; }
@@ -90,22 +101,27 @@ a { color: inherit; }
 .latest-go { display: inline-block; padding: 7px 16px; border-radius: 99px; background: var(--ink); color: #14100f; font-weight: 600; font-size: 15px; }
 
 .now {
-  position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px;
+  position: absolute; inset: auto 0 calc(var(--extra) * -1); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px;
   padding: 0 var(--pad) calc(var(--pad) + env(safe-area-inset-bottom)); opacity: 0;
 }
+/* Textflaeche laesst Tippen aufs Cover durch, nur das Herz faengt es ab */
+.now { pointer-events: none; }
+.now .heart { pointer-events: auto; }
 .now-meta { color: var(--soft); display: flex; flex-wrap: wrap; gap: 0 14px; }
 .now-meta b { color: var(--ink); font-weight: 600; }
 .now h2 { font-size: clamp(30px, 4.4vw, 76px); line-height: 1; letter-spacing: -.045em; font-weight: 600; margin: 6px 0 16px; text-wrap: balance; overflow-wrap: anywhere; }
 .now-song > * { transition: opacity .22s, transform .22s; }
 .now-song.swap > * { opacity: 0; transform: translateY(10px); }
 .now-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 46px; }
-/* sitzt auf der Unterkante des vorderen Covers */
-.listen {
-  position: absolute; z-index: 1; left: 50%; top: calc(44% + var(--cover) / 2); transform: translate(-50%, -50%); opacity: 0; visibility: hidden;
-  display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px 9px 14px; border-radius: 99px; background: var(--ink); color: #14100f;
-  font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+/* Hinweis liegt im vorderen Cover und bewegt sich mit ihm */
+.tap {
+  position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 34px 6px 11px;
+  background: linear-gradient(transparent, rgb(13 12 12 / .62)); color: rgb(246 241 236 / .92); font-size: 13px; line-height: 1.2; white-space: nowrap; opacity: var(--tap, 0);
 }
-.listen svg { width: 14px; height: 14px; fill: currentColor; }
+.tap svg { width: 10px; height: 10px; fill: currentColor; }
+/* derselbe Link fuer Tastatur und Screenreader, nur bei Fokus sichtbar */
+.listen { position: absolute; z-index: 1; left: 50%; top: 84px; transform: translateX(-50%); padding: 6px 12px; background: #0d0c0c; opacity: 0; pointer-events: none; }
+.listen:focus-visible { opacity: 1; }
 .now-streams { text-align: right; color: var(--soft); }
 .now-streams .odo { display: flex; justify-content: flex-end; color: var(--ink); font-size: clamp(44px, 7.6vw, 132px); letter-spacing: -.05em; font-weight: 600; line-height: 1; }
 
@@ -177,8 +193,7 @@ html:has(.contact[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   :root { --cover: min(37svh, 74vw); }
   .tunnel { perspective: 800px; perspective-origin: 50% 40%; }
-  .cover { top: 40%; }
-  .listen { top: calc(40% + var(--cover) / 2 - 12px); transform: translate(-50%, -100%); }
+  .cover { top: calc(40% + var(--extra) * .4); }
   .top { grid-template-columns: auto 1fr auto; column-gap: 8px; }
   .top .social { justify-self: center; gap: 0; }
   .top .social a { width: 42px; }
@@ -191,6 +206,11 @@ html:has(.contact[open]) { overflow: hidden; }
   .now-streams .odo { font-size: clamp(48px, 15vw, 80px); }
   .now h2 { margin: 2px 0 14px; }
 }
+/* kleine Handys: Platz fuer zweizeilige Titel */
+@media (max-width: 760px) and (max-height: 700px) and (orientation: portrait) {
+  :root { --cover: min(34svh, 74vw); }
+  .now { gap: 8px; }
+}
 /* flache Fenster, z. B. Handy quer */
 @media (max-height: 520px) and (min-width: 520px) {
   .hero h1 { font-size: 46vh; }
@@ -200,7 +220,7 @@ html:has(.contact[open]) { overflow: hidden; }
   .hero { padding-bottom: var(--pad); }
   .now-streams .odo { font-size: 44px; }
   .now-streams { max-width: 34vw; }
-  .listen { left: calc(50% + var(--cover) / 2 + 30px); top: 40%; transform: translateY(-50%); font-size: 14px; }
+  .tap { font-size: 11px; gap: 4px; padding: 24px 2px 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint svg { animation: none; }

@@ -92,7 +92,9 @@
     node.tabIndex = -1;
     const img = new Image();
     img.alt = '';
-    node.append(img);
+    const tap = el('span', 'tap');
+    tap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3v18L21 12z"/></svg><span class="for-touch">Zum Anhören antippen</span><span class="for-mouse">Zum Anhören anklicken</span>';
+    node.append(img, tap);
     $('tunnel').append(node);
     return { node, img, src: s.cover, side: i % 2 ? -1 : 1, loaded: false };
   });
@@ -220,7 +222,19 @@
   }
 
   /* ---------- Raumfarbe: weiche Blende zwischen zwei Covern ---------- */
-  const ctx = $('room').getContext('2d');
+  const ctx = $('room').getContext('2d', { willReadFrequently: true });
+  // Durchschnittsfarbe des Raums, abgedunkelt: Rand der Seite und Leisten des Browsers
+  let edge = '';
+  function tint() {
+    const px = ctx.getImageData(0, 0, 40, 40).data;
+    const sum = [0, 0, 0];
+    for (let i = 0; i < px.length; i += 4) for (let k = 0; k < 3; k++) sum[k] += px[i + k];
+    const color = `rgb(${sum.map((v) => Math.round((v / 1600) * 0.34 + 9)).join(' ')})`;
+    if (color === edge) return;
+    edge = color;
+    document.documentElement.style.setProperty('--edge', color);
+    document.querySelector('meta[name=theme-color]').content = color;
+  }
   function paint(img, alpha) {
     if (!img || !img.complete || !img.naturalWidth) return;
     ctx.globalAlpha = alpha;
@@ -288,8 +302,9 @@
     $('now').style.visibility = on ? 'visible' : 'hidden';
     // Hinweis nur, wenn ein Cover vorn steht
     const rest = on * clamp(1 - Math.abs(p - Math.round(p)) * 6, 0, 1);
-    $('nowLink').style.opacity = rest;
+    covers.forEach((c, i) => c.node.style.setProperty('--tap', i + 1 === Math.round(p) ? rest : 0));
     $('nowLink').style.visibility = rest ? 'visible' : 'hidden';
+    if (p === target) tint();
     document.querySelector('.top').classList.toggle('solid', scrollY > journey.offsetTop + N * step + 20);
     const near = Math.round(at);
     if (Math.abs(at - near) < 0.05 && Math.abs(p - near) < 0.1) land(near);
