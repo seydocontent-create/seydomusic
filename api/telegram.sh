@@ -5,10 +5,18 @@ export WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true
 API="${API:-https://seydo-fans.seydomusic.workers.dev}"
 KEY="${KEY:-$(cat ../.private/admin-key)}"
 W="${W:-npx --yes wrangler}"
-printf 'Bot-Schluessel von @BotFather einfuegen (bleibt unsichtbar) und Enter druecken: '
-IFS= read -rs T; echo
-T=$(printf '%s' "$T" | tr -d '[:space:]')
-[[ "$T" =~ ^[0-9]+:[A-Za-z0-9_-]{30,}$ ]] || { echo "Das sieht nicht nach einem Bot-Schluessel aus. Bitte nochmal starten."; exit 1; }
+FORM='^[0-9]+:[A-Za-z0-9_-]{30,}$'
+echo; echo "1. Kopiere den Schluessel aus dem Chat mit @BotFather."
+echo "2. Klick hier ins Terminal und druecke Enter. Einfuegen musst du nichts."
+while :; do
+  IFS= read -rs T || exit 1
+  T=$(printf '%s' "$T" | tr -d '[:space:]')
+  [[ "$T" =~ $FORM ]] || T=$(${PASTE:-pbpaste} | tr -d '[:space:]')
+  [[ "$T" =~ $FORM ]] && break
+  echo; echo "Noch kein Schluessel in der Zwischenablage. Kopiere nur den Schluessel und druecke hier nochmal Enter."
+done
+[ -n "$PASTE" ] || printf '' | pbcopy   # Zwischenablage leeren
+echo
 echo "Trage den Schluessel bei Cloudflare ein ..."
 printf '%s' "$T" | $W secret put TELEGRAM_TOKEN --name seydo-fans >/dev/null || { echo "Das hat nicht geklappt."; exit 1; }
 unset T
