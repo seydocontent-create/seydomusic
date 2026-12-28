@@ -111,6 +111,7 @@
   const stops = [null, ...songs].map(() => el('i', 'stop'));
   journey.append(...stops);
   function measure() {
+    document.documentElement.style.setProperty('--vw', `${document.documentElement.clientWidth}px`); // ohne Rollbalken
     step = stage.offsetHeight; // ein Wisch = ein Song
     journey.style.height = `${step * N + stage.offsetHeight}px`;
     stops.forEach((n, i) => { n.style.top = `${i * step}px`; });
