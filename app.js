@@ -305,8 +305,9 @@
     $('hero').style.visibility = intro ? 'visible' : 'hidden';
     $('hint').style.opacity = intro;
     $('hint').style.visibility = intro ? 'visible' : 'hidden';
-    // Im Intro liegt der Tunnel hinter dem Namen
-    $('tunnel').style.opacity = still ? 1 - intro : 0.55 + 0.45 * clamp(p * 1.6, 0, 1);
+    // Im Intro liegt der Tunnel hinter dem Namen, auf dem Handy hochkant leiser
+    const back = !wide && innerHeight > innerWidth ? 0.26 : 0.55;
+    $('tunnel').style.opacity = still ? 1 - intro : back + (1 - back) * clamp(p * 1.6, 0, 1);
     const on = clamp((p - 0.45) * 2.4, 0, 1);
     $('now').style.opacity = on;
     $('now').style.visibility = on ? 'visible' : 'hidden';
