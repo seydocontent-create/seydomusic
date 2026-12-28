@@ -1,0 +1,343 @@
+{
+  "updated": "2026-12-28T16:17:08+00:00",
+  "totalStreams": 2694931,
+  "monthlyListeners": 24796,
+  "albums": [
+    "2RcA3wlAfxnO7w0pTYWN5B",
+    "3kHuOjdAS3k9cIXdWxlOZN",
+    "4Keijo0c4ZatzvpOCBcrvd",
+    "4ez49jqI0bg14MNcsJOgjy",
+    "5TLUv3p9LWyZqP9XJ8rqEa",
+    "5hl0rNXGsnIrXdnDl39vmA",
+    "6CqdnU9J6e8ECXHHW7hogG",
+    "6nYjlqhmC02BIdOjurTvJP",
+    "6sPSvkQC6D16tgZVcrT3vy",
+    "7d2Iy6miZrd8um6OOJ7ekS"
+  ],
+  "songs": [
+    {
+      "id": "6e28xAT4yBYIU9hF6bWLgU",
+      "title": "Niemals Allein",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2026-10-16",
+      "duration": 157,
+      "streams": 12077,
+      "cover": "assets/covers/ab67616d0000b2735455fab3fe766ad4d5aaab67.jpg"
+    },
+    {
+      "id": "6ov9tCX3VcB1DsITGJ9GR7",
+      "title": "hass im bauch",
+      "artists": [
+        "seydo",
+        "sxkxra"
+      ],
+      "released": "2026-02-06",
+      "duration": 182,
+      "streams": 64130,
+      "cover": "assets/covers/ab67616d0000b2735e2118d79fe93fbfe4ff72cb.jpg"
+    },
+    {
+      "id": "4qeMpc8T4SWuM5FfiCo2ag",
+      "title": "ich hass mich selbst.",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2026-01-09",
+      "duration": 159,
+      "streams": 283627,
+      "cover": "assets/covers/ab67616d0000b27380b8030a306eacb7a93ff0c5.jpg"
+    },
+    {
+      "id": "0n0xQwCraU1sY3kW6fquNY",
+      "title": "was ich fühl?",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2025-12-05",
+      "duration": 144,
+      "streams": 41017,
+      "cover": "assets/covers/ab67616d0000b273c02f5d0a880eb9cedd95015a.jpg"
+    },
+    {
+      "id": "3QcQ8uCCNYQgtG5YOJCc6v",
+      "title": "Zeit vergeht",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2025-10-10",
+      "duration": 192,
+      "streams": 60843,
+      "cover": "assets/covers/ab67616d0000b2731884083a935e5188b3bd6326.jpg"
+    },
+    {
+      "id": "3hc0DCHGnPehmiHKmnAkxW",
+      "title": "Tief im Kopf",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2025-07-18",
+      "duration": 116,
+      "streams": 751882,
+      "cover": "assets/covers/ab67616d0000b2732d0950d5478d342e7d100061.jpg"
+    },
+    {
+      "id": "5WOWGnaiolhEFtU1KvBpDP",
+      "title": "ERZFEIND",
+      "artists": [
+        "seydo",
+        "ZAU$$I"
+      ],
+      "released": "2025-04-18",
+      "duration": 120,
+      "streams": 47531,
+      "cover": "assets/covers/ab67616d0000b273afac7eaad1b21b227ba88af2.jpg"
+    },
+    {
+      "id": "7CPVjIkKG4AMcCfycFWHil",
+      "title": "für immer held - Piano Version",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2025-02-14",
+      "duration": 126,
+      "streams": 29747,
+      "cover": "assets/covers/ab67616d0000b2730891f38c4a576da9e9c05516.jpg"
+    },
+    {
+      "id": "4ei8ifsve6Z6P271h1ZR3o",
+      "title": "für immer held",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2025-01-17",
+      "duration": 126,
+      "streams": 29912,
+      "cover": "assets/covers/ab67616d0000b27368eeca2fe4850d91b732340e.jpg"
+    },
+    {
+      "id": "5HO5IvY8VUS263pQXRL5Rj",
+      "title": "geh wenn du musst",
+      "artists": [
+        "seydo",
+        "JORNAS"
+      ],
+      "released": "2024-12-20",
+      "duration": 164,
+      "streams": 42696,
+      "cover": "assets/covers/ab67616d0000b273a71bfda152c655b92271b082.jpg"
+    },
+    {
+      "id": "1Ume92rqs5XLiweiVEQUfE",
+      "title": "Liebe machst",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2024-09-20",
+      "duration": 121,
+      "streams": 67462,
+      "cover": "assets/covers/ab67616d0000b2733c1928c94aeb8767c528fb55.jpg"
+    },
+    {
+      "id": "4MYhZ2ykbK8VrnpEFEpKS2",
+      "title": "straight in love",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2024-08-02",
+      "duration": 153,
+      "streams": 703953,
+      "cover": "assets/covers/ab67616d0000b27382a500dac288e30d1c6ecc5c.jpg"
+    },
+    {
+      "id": "3L56s1RwdB1Jm7PR1sHIha",
+      "title": "licht aus",
+      "artists": [
+        "seydo",
+        "sxkxra"
+      ],
+      "released": "2024-06-07",
+      "duration": 141,
+      "streams": 33832,
+      "cover": "assets/covers/ab67616d0000b273b8c61d22f6437d1c64529aa9.jpg"
+    },
+    {
+      "id": "0TaaufHMxwEh2AqBvK4wUW",
+      "title": "drop mich nicht mehr",
+      "artists": [
+        "seydo",
+        "sxkxra"
+      ],
+      "released": "2024-04-26",
+      "duration": 146,
+      "streams": 210303,
+      "cover": "assets/covers/ab67616d0000b2738d1ae3ca04a088f740e2f716.jpg"
+    },
+    {
+      "id": "1PXXPoWxrFujD8iQAaCkzW",
+      "title": "ML4L",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2024-03-07",
+      "duration": 146,
+      "streams": 190074,
+      "cover": "assets/covers/ab67616d0000b2733146278554c94654b4d68b29.jpg"
+    },
+    {
+      "id": "2v0jeNZ0CAPUBQI5SYCNuR",
+      "title": "Stand By (sped up)",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2024-02-23",
+      "duration": 144,
+      "streams": 1943,
+      "cover": "assets/covers/ab67616d0000b273328daa0fe97161b86659835b.jpg"
+    },
+    {
+      "id": "2OnHGLg4kuSXwIWpeEQ7IW",
+      "title": "Stand By",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2024-02-23",
+      "duration": 168,
+      "streams": 3633,
+      "cover": "assets/covers/ab67616d0000b273328daa0fe97161b86659835b.jpg"
+    },
+    {
+      "id": "7hOUeOec95XB9I3WiZQfih",
+      "title": "sag dass du bleibst",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2024-01-19",
+      "duration": 130,
+      "streams": 36109,
+      "cover": "assets/covers/ab67616d0000b273f054cc3e5040771e12933b0a.jpg"
+    },
+    {
+      "id": "2CzNOO1pbbTDBP8GVNBZWj",
+      "title": "Never Losing",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2023-05-12",
+      "duration": 149,
+      "streams": 3056,
+      "cover": "assets/covers/ab67616d0000b2736dd20473efcfd5791935bb3f.jpg"
+    },
+    {
+      "id": "1e9HmO4o8Pp7hTqe0KgPzt",
+      "title": "Shit Changed",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2023-04-07",
+      "duration": 195,
+      "streams": 10438,
+      "cover": "assets/covers/ab67616d0000b273afa135bc559c591922ee1cd7.jpg"
+    },
+    {
+      "id": "2qMoD4nCugvtPnk2DiaElv",
+      "title": "ZEIT",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2023-02-17",
+      "duration": 190,
+      "streams": 5306,
+      "cover": "assets/covers/ab67616d0000b273e475f960665c8913edd59c81.jpg"
+    },
+    {
+      "id": "1eZVeMo3oRHeQpRZzHQeQu",
+      "title": "Liebe oder Hass",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2022-12-01",
+      "duration": 125,
+      "streams": 7202,
+      "cover": "assets/covers/ab67616d0000b27335a5caf65035a3ebcb043761.jpg"
+    },
+    {
+      "id": "5V0CEIXYSeM0nnXvYQbDCC",
+      "title": "Chaos",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2022-10-10",
+      "duration": 156,
+      "streams": 5489,
+      "cover": "assets/covers/ab67616d0000b273ef5609fd18c90b46220c0081.jpg"
+    },
+    {
+      "id": "3mRnMdvSByKRspiakfMQBK",
+      "title": "Facts",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2022-09-29",
+      "duration": 130,
+      "streams": 2512,
+      "cover": "assets/covers/ab67616d0000b2735aebae54f9bbc9c25cdbceff.jpg"
+    },
+    {
+      "id": "0gn11kCxrFWHqCBm0uaoaO",
+      "title": "ICECUBES",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2022-09-06",
+      "duration": 92,
+      "streams": 2634,
+      "cover": "assets/covers/ab67616d0000b2731fa4c7e378ea8c108c677965.jpg"
+    },
+    {
+      "id": "7fJ9AFFQK7Amhrxrwm5QNM",
+      "title": "day one",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2022-05-13",
+      "duration": 168,
+      "streams": 34755,
+      "cover": "assets/covers/ab67616d0000b273c6064d3c75d9224557577a29.jpg"
+    },
+    {
+      "id": "7xMnbyKR31iWBGUJPg3Pyw",
+      "title": "Viele Dreams",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2021-12-10",
+      "duration": 137,
+      "streams": 6078,
+      "cover": "assets/covers/ab67616d0000b273ed0e46bae4a73c00717f8f30.jpg"
+    },
+    {
+      "id": "2pwGkD5R0IA7mDD8bgcAJB",
+      "title": "Sorry?",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2021-11-27",
+      "duration": 125,
+      "streams": 3433,
+      "cover": "assets/covers/ab67616d0000b273de8becf575dd47ddf6f5a2a4.jpg"
+    },
+    {
+      "id": "0YiWJ18kBSiwPN1D8CYdrf",
+      "title": "FLIEGEN",
+      "artists": [
+        "seydo"
+      ],
+      "released": "2021-11-13",
+      "duration": 173,
+      "streams": 3257,
+      "cover": "assets/covers/ab67616d0000b27316cc58ea2ebb157e9b58cf03.jpg"
+    }
+  ]
+}

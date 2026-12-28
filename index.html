@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>seydo – alle Songs, alle Streams</title>
+<meta name="description" content="Alle Songs von seydo mit aktuellen Spotify-Streams.">
+<meta name="theme-color" content="#0d0c0c">
+<meta property="og:title" content="seydo">
+<meta property="og:description" content="Alle Songs, alle Streams.">
+<meta property="og:type" content="music.musician">
+<meta property="og:url" content="https://seydomusic.com/">
+<meta property="og:image" content="https://seydomusic.com/assets/seydo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://seydomusic.com/">
+<link rel="icon" href="assets/seydo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="room" width="40" height="40" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="mark" href="#start">seydo</a>
+  <p class="running" id="running" aria-hidden="true"><b id="runningTotal"></b> Streams gesamt</p>
+  <nav class="links" aria-label="Menü">
+    <a class="jump" href="#songs">Alle Songs</a>
+    <a href="mailto:seydomusic@gmail.com" data-contact>Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <section class="journey" id="start" aria-label="Songs durchscrollen">
+    <div class="stage">
+      <div class="tunnel" id="tunnel" aria-hidden="true"></div>
+
+      <div class="hero" id="hero">
+        <h1>seydo</h1>
+        <p class="total"><span class="odo" id="total"></span><span class="total-label">Streams auf Spotify</span></p>
+      </div>
+
+      <div class="now" id="now">
+        <div class="now-song">
+          <p class="now-meta" id="nowMeta"></p>
+          <h2 id="nowTitle"></h2>
+          <a id="nowLink" target="_blank" rel="noopener">Auf Spotify hören</a>
+        </div>
+        <p class="now-streams"><span class="odo" id="nowStreams"></span><span>Streams</span></p>
+      </div>
+
+      <nav class="years" id="years" aria-label="Jahre"></nav>
+    </div>
+  </section>
+
+  <section class="songs" id="songs">
+    <div class="songs-head">
+      <h2>Alle Songs</h2>
+      <div class="sort" role="group" aria-label="Sortierung">
+        <button type="button" data-sort="new" aria-pressed="true">Neueste</button>
+        <button type="button" data-sort="top" aria-pressed="false">Meiste Streams</button>
+      </div>
+    </div>
+    <ol id="list"></ol>
+  </section>
+</main>
+
+<footer>
+  <a class="follow" href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6" target="_blank" rel="noopener">seydo auf Spotify folgen</a>
+  <div class="foot-side">
+    <a href="mailto:seydomusic@gmail.com" data-contact>Kontakt und Anfragen</a>
+    <p id="stamp"></p>
+  </div>
+</footer>
+
+<dialog class="contact" id="contact" aria-labelledby="contactTitle">
+  <button class="close" type="button" aria-label="Fenster schließen">Schließen</button>
+  <h2 id="contactTitle">Schreib mir</h2>
+  <p class="direct"><a href="mailto:seydomusic@gmail.com">seydomusic@gmail.com</a> <button type="button" id="copyMail">Kopieren</button></p>
+  <!-- data-endpoint: Adresse eines Formular-Dienstes. Leer = Nachricht öffnet sich im Mailprogramm. -->
+  <form id="contactForm" data-endpoint="">
+    <div class="pair">
+      <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Deine E-Mail <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    </div>
+    <label>Worum geht’s? <input name="subject" maxlength="150" required></label>
+    <label>Nachricht <textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+    <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="send" type="submit">Nachricht senden</button>
+    <p class="status" id="contactStatus" role="status"></p>
+  </form>
+</dialog>
+<noscript><p class="notice">Bitte JavaScript aktivieren oder <a href="https://open.spotify.com/artist/6KOjZP6dOpAmHmQq5mSab6">seydo direkt auf Spotify hören</a>.</p></noscript>
+<script src="contact.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
