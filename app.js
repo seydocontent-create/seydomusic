@@ -286,6 +286,10 @@
     const on = clamp((p - 0.45) * 2.4, 0, 1);
     $('now').style.opacity = on;
     $('now').style.visibility = on ? 'visible' : 'hidden';
+    // Hinweis nur, wenn ein Cover vorn steht
+    const rest = on * clamp(1 - Math.abs(p - Math.round(p)) * 6, 0, 1);
+    $('nowLink').style.opacity = rest;
+    $('nowLink').style.visibility = rest ? 'visible' : 'hidden';
     document.querySelector('.top').classList.toggle('solid', scrollY > journey.offsetTop + N * step + 20);
     const near = Math.round(at);
     if (Math.abs(at - near) < 0.05 && Math.abs(p - near) < 0.1) land(near);

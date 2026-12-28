@@ -99,9 +99,13 @@ a { color: inherit; }
 .now-song > * { transition: opacity .22s, transform .22s; }
 .now-song.swap > * { opacity: 0; transform: translateY(10px); }
 .now-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 46px; }
-.listen { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; font-size: 15px; color: var(--soft); text-decoration: none; transition: color .2s; }
-.listen:hover { color: var(--ink); }
-.listen svg { width: 15px; height: 15px; fill: currentColor; }
+/* sitzt auf der Unterkante des vorderen Covers */
+.listen {
+  position: absolute; z-index: 1; left: 50%; top: calc(44% + var(--cover) / 2); transform: translate(-50%, -50%); opacity: 0; visibility: hidden;
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px 9px 14px; border-radius: 99px; background: var(--ink); color: #14100f;
+  font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+}
+.listen svg { width: 14px; height: 14px; fill: currentColor; }
 .now-streams { text-align: right; color: var(--soft); }
 .now-streams .odo { display: flex; justify-content: flex-end; color: var(--ink); font-size: clamp(44px, 7.6vw, 132px); letter-spacing: -.05em; font-weight: 600; line-height: 1; }
 
@@ -174,6 +178,7 @@ html:has(.contact[open]) { overflow: hidden; }
   :root { --cover: min(37svh, 74vw); }
   .tunnel { perspective: 800px; perspective-origin: 50% 40%; }
   .cover { top: 40%; }
+  .listen { top: calc(40% + var(--cover) / 2 - 12px); transform: translate(-50%, -100%); }
   .top { grid-template-columns: auto 1fr auto; column-gap: 8px; }
   .top .social { justify-self: center; gap: 0; }
   .top .social a { width: 42px; }
@@ -194,6 +199,8 @@ html:has(.contact[open]) { overflow: hidden; }
   .hint { display: none; }
   .hero { padding-bottom: var(--pad); }
   .now-streams .odo { font-size: 44px; }
+  .now-streams { max-width: 34vw; }
+  .listen { left: calc(50% + var(--cover) / 2 + 30px); top: 40%; transform: translateY(-50%); font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint svg { animation: none; }
