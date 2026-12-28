@@ -1,4 +1,9 @@
 (() => {
+  // Aktuelle Streams, auf 100.000 abgerundet
+  fetch('data/songs.json').then((r) => r.json()).then((d) => {
+    if (d.totalStreams > 1e6) document.getElementById('streams').textContent = (Math.floor(d.totalStreams / 1e5) / 10).toLocaleString('de-DE');
+  }).catch(() => {});
+
   const SPUREN = 'Am besten lädst du die einzelnen Vocal-Spuren und die Beat-Spur hoch, zum Beispiel bei Google Drive oder Dropbox, und fügst hier den Link ein. Eine Demo geht auch.';
   const MIX = 'Am besten lädst du deinen fertigen Mix hoch, zum Beispiel bei Google Drive oder Dropbox, und fügst hier den Link ein.';
   const PAKETE = { mixmaster: ['Mixing und Mastering', '179,99 €', SPUREN], mix: ['Mixing', '149,99 €', SPUREN], master: ['Mastering', '39,99 €', MIX] };

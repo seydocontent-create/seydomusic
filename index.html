@@ -38,6 +38,7 @@
       <a href="https://www.youtube.com/channel/UCvqYsHnIQPmvGNWMm6s5xmA" target="_blank" rel="noopener me" aria-label="seydo auf YouTube" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
   </nav>
   <nav class="links" aria-label="Menü">
+    <button type="button" class="open-songs" id="openSongs" hidden>Songs</button>
     <a class="wide" href="mixing-mastering.html">Mixing &amp; Mastering</a>
     <a href="mailto:seydomusic@gmail.com" data-contact>Kontakt</a>
   </nav>
@@ -81,7 +82,7 @@
           <div class="now-actions">
             <span id="nowHeart"></span>
           </div>
-          <p class="mixed"><span>Mixing &amp; Mastering von seydo</span> <a href="mixing-mastering.html" aria-label="Mixing und Mastering anfragen">Anfragen</a></p>
+          <p class="mixed"><span>Mixing &amp; Mastering von seydo</span> <a href="mixing-mastering.html" aria-label="Preise ansehen für Mixing und Mastering">Preise ansehen</a></p>
         </div>
         <div class="now-streams">
           <p><span class="odo" id="nowStreams"></span><span>Streams</span></p>
@@ -93,6 +94,17 @@
   </section>
 
 </main>
+
+<dialog class="contact list" id="songList" aria-labelledby="songListTitle">
+  <button class="close" type="button" aria-label="Fenster schließen">Schließen</button>
+  <h2 id="songListTitle" tabindex="-1" autofocus>Alle Songs</h2>
+  <div class="sort" role="group" aria-label="Sortieren">
+    <button type="button" data-sort="new" aria-pressed="true">Neueste</button>
+    <button type="button" data-sort="top" aria-pressed="false">Meiste Streams</button>
+  </div>
+  <ol id="songRows"></ol>
+  <button type="button" class="home" id="goHome">Zur Startseite</button>
+</dialog>
 
 <dialog class="contact" id="contact" aria-labelledby="contactTitle">
   <button class="close" type="button" aria-label="Fenster schließen">Schließen</button>

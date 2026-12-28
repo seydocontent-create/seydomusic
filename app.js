@@ -130,6 +130,47 @@
   }
   $('hint').onclick = () => go(1);
 
+  /* ---------- Song-Uebersicht ---------- */
+  const list = $('songList');
+  const rows = songs.map((s, i) => {
+    const li = el('li');
+    const b = el('button');
+    b.type = 'button';
+    const img = new Image();
+    img.loading = 'lazy';
+    img.alt = '';
+    img.width = img.height = 52;
+    if (s.cover) img.src = s.cover;
+    const text = el('span', 'row-text');
+    text.append(el('strong', '', s.title), el('small', '', `${fmt.format(s.streams || 0)} Streams`));
+    b.append(img, text);
+    b.onclick = () => jump(i + 1);
+    li.append(b);
+    return { li, i, streams: s.streams || 0 };
+  });
+  function sortRows(key) {
+    list.querySelectorAll('[data-sort]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sort === key));
+    $('songRows').replaceChildren(...[...rows].sort((a, b) => (key === 'top' && b.streams - a.streams) || a.i - b.i).map((r) => r.li));
+  }
+  // Direkt hinspringen, ohne an allen Songs vorbeizufliegen
+  function jump(i) {
+    list.close();
+    p = i;
+    scrollTo({ top: journey.offsetTop + i * step, behavior: 'instant' });
+    wake();
+  }
+  sortRows('new');
+  list.querySelectorAll('[data-sort]').forEach((b) => { b.onclick = () => { sortRows(b.dataset.sort); list.scrollTop = 0; }; });
+  list.querySelector('.close').onclick = () => list.close();
+  $('goHome').onclick = () => jump(0);
+  list.addEventListener('pointerdown', (e) => {
+    if (e.target !== list) return;
+    const b = list.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) list.close();
+  });
+  $('openSongs').hidden = false;
+  $('openSongs').onclick = () => { list.showModal(); list.scrollTop = 0; };
+
   /* Seitlich wischen blaettert ebenfalls; senkrecht rastet der Browser selbst ein */
   let touch = null;
   stage.addEventListener('touchstart', (e) => {
