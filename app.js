@@ -64,6 +64,43 @@
   $('runningTotal').textContent = fmt.format(data.totalStreams);
   $('stamp').textContent = `Spotify-Streams, Stand ${day(data.updated, { day: 'numeric', month: 'long', year: 'numeric' })}`;
 
+  /* ---------- Meilensteine: naechste runde Zahl ---------- */
+  function goal(node, value) {
+    if (!value) { node.replaceChildren(); return; }
+    const unit = 10 ** Math.max(3, String(value).length - 1);
+    const next = (Math.floor(value / unit) + 1) * unit;
+    const bar = el('span', 'bar');
+    bar.append(el('i'));
+    bar.firstChild.style.transform = `scaleX(${(value % unit) / unit})`;
+    node.replaceChildren(bar, `noch ${fmt.format(next - value)} bis ${next >= 1e6 && next % 1e6 === 0 ? (next === 1e6 ? '1 Million' : `${next / 1e6} Millionen`) : fmt.format(next)}`);
+  }
+  goal($('totalGoal'), data.totalStreams);
+
+  /* ---------- Neuester Song ---------- */
+  const newest = songs[0];
+  $('latest').href = link(newest);
+  $('latestTitle').textContent = newest.title;
+  if (newest.cover) $('latestCover').src = newest.cover;
+  $('latest').hidden = false;
+
+  /* ---------- Teilen ---------- */
+  const share = $('nowShare');
+  let shareTimer;
+  share.onclick = async () => {
+    const s = songs[Math.max(active, 0)];
+    const text = `${s.title} von ${s.artists.join(', ')}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: text, text, url: link(s) }); return; }
+      await navigator.clipboard.writeText(link(s));
+      share.textContent = 'Link kopiert';
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+      share.textContent = 'Hat nicht geklappt';
+    }
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(() => { share.textContent = 'Teilen'; }, 2200);
+  };
+
   /* ---------- Bilder erst laden, wenn sie in die Naehe kommen ---------- */
   const portrait = new Image();
   portrait.src = 'assets/seydo.jpg';
@@ -125,6 +162,7 @@
       box.classList.remove('swap');
     }, 160);
     setNow(s.streams || 0);
+    goal($('nowGoal'), s.streams);
     yearButtons.forEach((b, y) => (y === yearOf(s) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
   }
 

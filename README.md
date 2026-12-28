@@ -2,6 +2,7 @@
 
 - `index.html`, `style.css`, `app.js`: die Website
 - `contact.js`: Kontaktfenster
+- `assets/share.jpg`: Vorschaubild beim Teilen des Links
 - `data/songs.json`: Songs, Streams, Stand (wird automatisch geschrieben)
 - `scripts/update.py`: holt Streams und neue Releases von Spotify
 - `.github/workflows/site.yml`: läuft zweimal täglich, aktualisiert und veröffentlicht
