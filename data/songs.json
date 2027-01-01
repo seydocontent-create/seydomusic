@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31T16:57:00+00:00",
-  "totalStreams": 2702804,
+  "updated": "2027-01-01T07:20:34+00:00",
+  "totalStreams": 2705498,
   "monthlyListeners": 24796,
   "albums": [
     "2RcA3wlAfxnO7w0pTYWN5B",
@@ -23,7 +23,7 @@
       ],
       "released": "2026-10-16",
       "duration": 157,
-      "streams": 12187,
+      "streams": 12227,
       "cover": "assets/covers/ab67616d0000b2735455fab3fe766ad4d5aaab67.jpg"
     },
     {
@@ -35,7 +35,7 @@
       ],
       "released": "2026-02-06",
       "duration": 182,
-      "streams": 64411,
+      "streams": 64497,
       "cover": "assets/covers/ab67616d0000b2735e2118d79fe93fbfe4ff72cb.jpg"
     },
     {
@@ -46,7 +46,7 @@
       ],
       "released": "2026-01-09",
       "duration": 159,
-      "streams": 285173,
+      "streams": 285649,
       "cover": "assets/covers/ab67616d0000b27380b8030a306eacb7a93ff0c5.jpg"
     },
     {
@@ -57,7 +57,7 @@
       ],
       "released": "2025-12-05",
       "duration": 144,
-      "streams": 41125,
+      "streams": 41170,
       "cover": "assets/covers/ab67616d0000b273c02f5d0a880eb9cedd95015a.jpg"
     },
     {
@@ -68,7 +68,7 @@
       ],
       "released": "2025-10-10",
       "duration": 192,
-      "streams": 60970,
+      "streams": 61026,
       "cover": "assets/covers/ab67616d0000b2731884083a935e5188b3bd6326.jpg"
     },
     {
@@ -79,7 +79,7 @@
       ],
       "released": "2025-07-18",
       "duration": 116,
-      "streams": 753400,
+      "streams": 753968,
       "cover": "assets/covers/ab67616d0000b2732d0950d5478d342e7d100061.jpg"
     },
     {
@@ -91,7 +91,7 @@
       ],
       "released": "2025-04-18",
       "duration": 120,
-      "streams": 47904,
+      "streams": 48016,
       "cover": "assets/covers/ab67616d0000b273afac7eaad1b21b227ba88af2.jpg"
     },
     {
@@ -102,7 +102,7 @@
       ],
       "released": "2025-02-14",
       "duration": 126,
-      "streams": 29789,
+      "streams": 29819,
       "cover": "assets/covers/ab67616d0000b2730891f38c4a576da9e9c05516.jpg"
     },
     {
@@ -113,7 +113,7 @@
       ],
       "released": "2025-01-17",
       "duration": 126,
-      "streams": 29927,
+      "streams": 29935,
       "cover": "assets/covers/ab67616d0000b27368eeca2fe4850d91b732340e.jpg"
     },
     {
@@ -125,7 +125,7 @@
       ],
       "released": "2024-12-20",
       "duration": 164,
-      "streams": 42713,
+      "streams": 42726,
       "cover": "assets/covers/ab67616d0000b273a71bfda152c655b92271b082.jpg"
     },
     {
@@ -136,7 +136,7 @@
       ],
       "released": "2024-09-20",
       "duration": 121,
-      "streams": 67667,
+      "streams": 67725,
       "cover": "assets/covers/ab67616d0000b2733c1928c94aeb8767c528fb55.jpg"
     },
     {
@@ -147,7 +147,7 @@
       ],
       "released": "2024-08-02",
       "duration": 153,
-      "streams": 707026,
+      "streams": 708054,
       "cover": "assets/covers/ab67616d0000b27382a500dac288e30d1c6ecc5c.jpg"
     },
     {
@@ -159,7 +159,7 @@
       ],
       "released": "2024-06-07",
       "duration": 141,
-      "streams": 33838,
+      "streams": 33842,
       "cover": "assets/covers/ab67616d0000b273b8c61d22f6437d1c64529aa9.jpg"
     },
     {
@@ -171,7 +171,7 @@
       ],
       "released": "2024-04-26",
       "duration": 146,
-      "streams": 210421,
+      "streams": 210450,
       "cover": "assets/covers/ab67616d0000b2738d1ae3ca04a088f740e2f716.jpg"
     },
     {
@@ -182,7 +182,7 @@
       ],
       "released": "2024-03-07",
       "duration": 146,
-      "streams": 190350,
+      "streams": 190456,
       "cover": "assets/covers/ab67616d0000b2733146278554c94654b4d68b29.jpg"
     },
     {
@@ -193,7 +193,7 @@
       ],
       "released": "2024-02-23",
       "duration": 144,
-      "streams": 1946,
+      "streams": 1950,
       "cover": "assets/covers/ab67616d0000b273328daa0fe97161b86659835b.jpg"
     },
     {
@@ -204,7 +204,7 @@
       ],
       "released": "2024-02-23",
       "duration": 168,
-      "streams": 3637,
+      "streams": 3641,
       "cover": "assets/covers/ab67616d0000b273328daa0fe97161b86659835b.jpg"
     },
     {
@@ -215,7 +215,7 @@
       ],
       "released": "2024-01-19",
       "duration": 130,
-      "streams": 36122,
+      "streams": 36130,
       "cover": "assets/covers/ab67616d0000b273f054cc3e5040771e12933b0a.jpg"
     },
     {
@@ -226,7 +226,7 @@
       ],
       "released": "2023-05-12",
       "duration": 149,
-      "streams": 3058,
+      "streams": 3061,
       "cover": "assets/covers/ab67616d0000b2736dd20473efcfd5791935bb3f.jpg"
     },
     {
@@ -237,7 +237,7 @@
       ],
       "released": "2023-04-07",
       "duration": 195,
-      "streams": 10442,
+      "streams": 10446,
       "cover": "assets/covers/ab67616d0000b273afa135bc559c591922ee1cd7.jpg"
     },
     {
@@ -248,7 +248,7 @@
       ],
       "released": "2023-02-17",
       "duration": 190,
-      "streams": 5309,
+      "streams": 5311,
       "cover": "assets/covers/ab67616d0000b273e475f960665c8913edd59c81.jpg"
     },
     {
@@ -259,7 +259,7 @@
       ],
       "released": "2022-12-01",
       "duration": 125,
-      "streams": 7205,
+      "streams": 7206,
       "cover": "assets/covers/ab67616d0000b27335a5caf65035a3ebcb043761.jpg"
     },
     {
@@ -270,7 +270,7 @@
       ],
       "released": "2022-10-10",
       "duration": 156,
-      "streams": 5493,
+      "streams": 5494,
       "cover": "assets/covers/ab67616d0000b273ef5609fd18c90b46220c0081.jpg"
     },
     {
@@ -281,7 +281,7 @@
       ],
       "released": "2022-09-29",
       "duration": 130,
-      "streams": 2513,
+      "streams": 2514,
       "cover": "assets/covers/ab67616d0000b2735aebae54f9bbc9c25cdbceff.jpg"
     },
     {
@@ -292,7 +292,7 @@
       ],
       "released": "2022-09-06",
       "duration": 92,
-      "streams": 2636,
+      "streams": 2637,
       "cover": "assets/covers/ab67616d0000b2731fa4c7e378ea8c108c677965.jpg"
     },
     {
@@ -303,7 +303,7 @@
       ],
       "released": "2022-05-13",
       "duration": 168,
-      "streams": 34769,
+      "streams": 34774,
       "cover": "assets/covers/ab67616d0000b273c6064d3c75d9224557577a29.jpg"
     },
     {
@@ -314,7 +314,7 @@
       ],
       "released": "2021-12-10",
       "duration": 137,
-      "streams": 6079,
+      "streams": 6080,
       "cover": "assets/covers/ab67616d0000b273ed0e46bae4a73c00717f8f30.jpg"
     },
     {
